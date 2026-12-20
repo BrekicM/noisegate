@@ -1,7 +1,16 @@
 {
   "week": "2026-W51",
-  "collected_at": "2026-12-20T20:53:17.634032Z",
+  "collected_at": "2026-12-20T21:04:45.870831Z",
   "items": [
+    {
+      "title": "Introducing Skydive",
+      "url": "https://www.youtube.com/watch?v=OA4coY6IbQ4",
+      "source": "OpenAI (YouTube)",
+      "tier": "official",
+      "category_hint": "frontier",
+      "published": "2026-12-20T19:55:19Z",
+      "summary": "Skydive lets you and ChatGPT work together on your computer in real time. ChatGPT can get started while you’re still talking, and you can change direction at any point. Watch Cova and Jason use Skydive to caption sign language, play games, and edit the video you’re watching. 00:00 Choosing the opening take 00:40 How Skydive works 01:10 Captioning sign language 01:45 Playing games 01:56 Editing this video 02:37 The 10-minute challenge"
+    },
     {
       "title": "Python's deque: Implement Efficient Queues and Stacks",
       "url": "https://realpython.com/python-deque/",
@@ -73,6 +82,15 @@
       "category_hint": "building",
       "published": "2026-12-19T17:04:47Z",
       "summary": "Six patterns for building persistent agents with LangSmith Managed Agents, each with the code to set it up."
+    },
+    {
+      "title": "GPT-6.3 Astra for Developers",
+      "url": "https://www.youtube.com/watch?v=rULRmRt6UT0",
+      "source": "OpenAI (YouTube)",
+      "tier": "official",
+      "category_hint": "frontier",
+      "published": "2026-12-19T17:04:35Z",
+      "summary": "Romain Huet, Head of Developer Experience at OpenAI, walks you through what’s new in GPT-6.3 Astra and how to use it in Codex and the OpenAI API. See Astra’s frontier coding capabilities in action and learn how the new Persistent mode in Codex helps you tackle ambitious projects like 3D modeling. Explore the model’s sharper eye for frontend design before Romain picks up his guitar to put Astra’s native audio and video understanding to the test! Chapters 0:00 Introduction 1:09 Coding with GPT-6.3"
     },
     {
       "title": "Anthropic’s guardrails against open science will rapidly increase AI risk",
@@ -534,6 +552,15 @@
       "summary": "Depth pruning removes whole transformer blocks and then repairs the model. Existing criteria choose the blocks by the damage a removal does before repair. But they cannot tell which of two equally damaging removals repair will undo, because that depends on whether the remaining layers can still learn. Repairing and testing every candidate is out of reach (removing 9 of 36 layers alone leaves 94 million sets), so practice falls back on heuristics such as dropping a contiguous block of late layers"
     },
     {
+      "title": "Astra-6.3, Model 7, and Hyper-Acceleration",
+      "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
+      "source": "AI Explained (YouTube)",
+      "tier": "established",
+      "category_hint": "frontier",
+      "published": "2026-12-17T18:39:07Z",
+      "summary": "Anthropic’s internal Model 7, 6.3 Astra and the amazing things you can now do with it, the privacy bonfire, the AECI explosion, BounceBench, two beefy reports read in full, plus a dozen other essays, system cards, articles and interviews digested for your viewing pleasure. 2027 is set to be … discombobulating… 80k Hours: https://www.youtube.com/@eightythousandhours Exclusive Patreon Vids ($9!): https://www.patreon.com/AIExplained Chapters: 00:00 - Introduction 00:44 - how good is GPT-6.3 Astra? "
+    },
+    {
       "title": "v2.1.352",
       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
       "source": "Claude Code releases",
@@ -570,6 +597,15 @@
       "summary": "Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserves, and plan well completions. Although large language models (LLMs) could accelerate this process, how well they handle it is largely unknown. We introduce WellLogBench, the first expert-reviewed benchmark for this task, built with over 1,000 hours of expert review: 1,075 validated QA pairs across six petrophy"
     },
     {
+      "title": "A look back at AI in 2026 with Hannah Fry",
+      "url": "https://www.youtube.com/watch?v=l3FJZzTTXl0",
+      "source": "Google DeepMind (YouTube)",
+      "tier": "official",
+      "category_hint": "frontier",
+      "published": "2026-12-17T18:00:28Z",
+      "summary": "That’s a wrap! 2026 has been a landmark year for AI research—from understanding the human brain and forecasting extreme weather to exploring how models reason and what a post-AGI world may look like. In this special year-in-review episode of Google DeepMind: The Podcast, Professor Hannah Fry revisits standout moments and conversations across Google DeepMind to look back at how AI and science have reshaped what’s possible. In this episode, Hannah revisits conversations with: • Koray Kavukcuoglu o"
+    },
+    {
       "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
       "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "source": "Hugging Face Blog",
@@ -577,6 +613,24 @@
       "category_hint": "frontier",
       "published": "2026-12-17T17:52:43Z",
       "summary": ""
+    },
+    {
+      "title": "The latest from our biology team",
+      "url": "https://www.youtube.com/watch?v=mY9lemOtqmU",
+      "source": "Anthropic (YouTube)",
+      "tier": "official",
+      "category_hint": "frontier",
+      "published": "2026-12-17T17:24:23Z",
+      "summary": "Since we recorded our last episode, our biology team’s work with Claude has picked up pace. Our producer caught up with the team ahead of a big announcement. What do you want to know about AI? Send your questions to [email removed]. https://anthropic.com/podcast/the-latest-from-our-biology-team"
+    },
+    {
+      "title": "Introducing Claude Conjectures",
+      "url": "https://www.youtube.com/watch?v=1tyywaRhWck",
+      "source": "Anthropic (YouTube)",
+      "tier": "official",
+      "category_hint": "frontier",
+      "published": "2026-12-17T17:12:59Z",
+      "summary": "Our molecular biology team has worked with Claude to produce tens of thousands of candidate discoveries. Today, we’re sharing the first several hundred in an open catalog, Claude Conjectures, and providing up to $100 million in grants for scientists to test them. The conjectures are supported by strong evidence, but they haven’t been confirmed by experiment. Some won’t hold up and others may already be known to scientists, but many would be important if confirmed. We can’t test this many ideas a"
     },
     {
       "title": "MIRA-MINT: A German Benchmark for Generating and Checking STEM Teaching Material with Language Models",
@@ -651,6 +705,15 @@
       "summary": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfe..."
     },
     {
+      "title": "Build a Personal Agent with Exa Search — Jakub Hojsan, Exa",
+      "url": "https://www.youtube.com/watch?v=ENfIOhcxbWg",
+      "source": "AI Engineer (YouTube)",
+      "tier": "established",
+      "category_hint": "building",
+      "published": "2026-12-17T14:00:23Z",
+      "summary": "A personal agent needs web search, memory, browser access and a way to message its owner. Jakub Hojsan connects OpenRouter, Exa search highlights, Kernel and Mem0 in a local starter repository, then walks through Linq messaging and webhooks. When messaging onboarding hits a waitlist, he discusses terminal testing and Telegram as alternatives. He closes with rich link cards, reactions and voice notes, plus ideas for proactive alerts. Speaker info: - https://www.jakubhojsan.com/ - https://github.c"
+    },
+    {
       "title": "Agentic Data Integration: Towards Understanding Agent-generated Code",
       "url": "https://arxiv.org/abs/2612.28639v1",
       "source": "arXiv cs.SE (LLMs)",
@@ -658,6 +721,15 @@
       "category_hint": "quality",
       "published": "2026-12-17T13:18:49Z",
       "summary": "Coding agents such as Claude Code can implement end-to-end data integration pipelines and optimize them for specific data use cases. Our experiments with MaDI-Bench showed that agent-generated pipelines often outperform pipelines designed by human data engineers. But the performance of agent-generated pipelines comes at the cost of explainability: For a single use case in our experiments, an agent produced around 900 lines of code across dozens of files, often implementing use-case-specific vari"
+    },
+    {
+      "title": "Swap genres & restyle tracks | How to with Lyria 4 (Ep.3)",
+      "url": "https://www.youtube.com/watch?v=aCTQE97erXo",
+      "source": "Google DeepMind (YouTube)",
+      "tier": "official",
+      "category_hint": "frontier",
+      "published": "2026-12-17T12:10:42Z",
+      "summary": "Learn how to swap genres, restyle arrangements, and transform tracks in Lyria 4 while preserving core musical ideas. In Episode 3 of “How to with Lyria 4,” creative technologist Arlander and research engineer Andrea demonstrate restyling by turning a track into early 2000s Jungle and a classical arrangement—showing how to extract new stems or reimagine older projects even without original working files. We built Lyria 4 to give musicians deeper studio control while keeping the workflow approacha"
     },
     {
       "title": "Open models had a moment this year: Here's what you need to know about them.",
@@ -750,6 +822,15 @@
       "summary": "Explore TestGuild’s 2027 test automation survey: AI adoption, Playwright selections, maintenance, budgets and the evidence behind AI-generated tests."
     },
     {
+      "title": "This solution defies* expectations",
+      "url": "https://www.youtube.com/watch?v=j2OwxOGwadU",
+      "source": "3Blue1Brown (YouTube)",
+      "tier": "established",
+      "category_hint": "learning",
+      "published": "2026-12-16T22:51:55Z",
+      "summary": "Did I say defies? I meant \"makes clever use of\". Virtual career fair: https://3b1b.com/talent Patreon post with solutions to others: https://members.3blue1brown.com/posts/linearity-of-178478888 An equally valuable form of support is to simply share the videos. Home page: https://www.3blue1brown.com Timestamps: 0:00 - Puzzle introduction 2:56 - Productive procrastination 6:55 - Linearity of expectations 10:57 - Applying it to our puzzle 15:56 - More challenges ------------------ These animations "
+    },
+    {
       "title": "Introducing Contributor Cohorts",
       "url": "https://www.freecodecamp.org/news/introducing-contributor-cohorts/",
       "source": "freeCodeCamp News",
@@ -775,6 +856,15 @@
       "category_hint": "frontier",
       "published": "2026-12-16T20:03:38Z",
       "summary": ""
+    },
+    {
+      "title": "Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar",
+      "url": "https://www.youtube.com/watch?v=d9EXwn1Eshs",
+      "source": "AI Engineer (YouTube)",
+      "tier": "established",
+      "category_hint": "building",
+      "published": "2026-12-16T20:00:29Z",
+      "summary": "Code can pass a review and still violate the behavior a business needs. Taylor demonstrates Gitar with three pull requests in a ticketing application, moving from an initial review to contextual rules and automated fixes. Ticket transfers, hidden fees and repeat scans show why intent matters alongside tests. The workshop also covers CI failure diagnosis, merge controls and checks across repositories and pull requests. Speaker info: - https://ai.engineer/speakers/taylor-luttrell-williams - https:"
     },
     {
       "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
@@ -822,6 +912,15 @@
       "summary": ""
     },
     {
+      "title": "Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS",
+      "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
+      "source": "AI Engineer (YouTube)",
+      "tier": "established",
+      "category_hint": "building",
+      "published": "2026-12-16T14:00:25Z",
+      "summary": "Chat is not always the right interface for an agent’s work. Arundeep Nagaraj and Dan Kiuna build a Kiro Crew app that turns a backlog into a board for triage, bug reproduction, fixes and review. The workshop connects a custom interface to parallel agents and a human merge decision, then shows how to package the workflow as an app that teammates can install and extend. Speaker info: - https://ai.engineer/speakers/arundeep-nagaraj - https://github.com/nadetastic - https://github.com/kirodotdev-lab"
+    },
+    {
       "title": "A Few Highlights from NeurIPS 2026",
       "url": "https://www.fast.ai/posts/2026-12-17-neurips/",
       "source": "fast.ai",
@@ -847,6 +946,15 @@
       "category_hint": "frontier",
       "published": "2026-12-16T12:15:53Z",
       "summary": "Kansas man fighting Airbnb faces sanctions over his AI use."
+    },
+    {
+      "title": "Adapting Teamwork for AI-Assisted Software Development",
+      "url": "https://www.youtube.com/watch?v=vyxYLmHUIj0",
+      "source": "DeepLearning.AI (YouTube)",
+      "tier": "official",
+      "category_hint": "learning",
+      "published": "2026-12-16T09:00:15Z",
+      "summary": "Learn More: https://bit.ly/3YhYZtP AI has made implementing code much faster, but teams that have not adapted their development process have not fully benefited. More code needs to be integrated, tested, and merged; team members need to coordinate better; and decisions about what to build next need to be made more quickly. In Adapting Teamwork for AI-Assisted Software Development, our new course built in partnership with Microsoft, you'll learn a framework to determine team composition, workflow"
     },
     {
       "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
@@ -1027,6 +1135,15 @@
       "category_hint": "building",
       "published": "2026-12-14T16:01:18Z",
       "summary": "Article URL: https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/ Comments URL: https://news.ycombinator.com/item?id=50891904 Points: 162 # Comments: 30"
+    },
+    {
+      "title": "My Post Quantum Cryptography Guide",
+      "url": "https://www.youtube.com/watch?v=rOdwPZjrRAQ",
+      "source": "IndyDevDan (YouTube)",
+      "tier": "community",
+      "category_hint": "building",
+      "published": "2026-12-14T14:00:19Z",
+      "summary": "Engineers... Anthropic and OpenAI just cracked the fabric of modern software security. They won't tell us what their models found, but every major tech company unanimously issued one urgent warning: migrate to post quantum cryptography immediately. 🔥 Attackers are already harvesting your encrypted traffic right now to decrypt it later. The timeline didn't stay at 2029. Frontier AI models are finding flaws in classical encryption today, and what frontier models can do today, cheap workhorse model"
     },
     {
       "title": "AI Undermines Decades of Research on Human Happiness",
