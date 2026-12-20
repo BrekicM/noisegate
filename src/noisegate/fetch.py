@@ -69,10 +69,15 @@ def fetch_github_releases(source: Source, client: httpx.Client) -> list[RawItem]
         headers["Authorization"] = f"Bearer {token}"
     try:
         response = client.get(source.url, headers=headers, timeout=20, follow_redirects=True)
-        response.raise_for_status()
-        releases = response.json()
-    except (httpx.HTTPError, ValueError) as exc:
+    except httpx.HTTPError as exc:
         raise FetchError(f"{type(exc).__name__}: {exc}") from exc
+    if response.status_code != 200:
+        # GitHub explains refusals (rate limits, blocks) in the body; keep a short excerpt for the failure log.
+        raise FetchError(f"HTTP {response.status_code}: {response.text[:200]}")
+    try:
+        releases = response.json()
+    except ValueError as exc:
+        raise FetchError(f"not JSON: {exc}") from exc
 
     items = []
     for release in releases:

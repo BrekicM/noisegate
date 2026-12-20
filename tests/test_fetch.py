@@ -99,3 +99,8 @@ def test_fetch_github_releases_sends_token_when_available(monkeypatch):
 def test_fetch_source_dispatches_by_kind():
     assert [i.title for i in fetch_source(RELEASE_SOURCE, client_returning(200, RELEASES))] == ["v2.1.353", "v2.1.352"]
     assert len(fetch_source(SOURCE, client_returning(200, FEED))) == 2
+
+
+def test_fetch_github_releases_error_includes_github_reason():
+    with pytest.raises(FetchError, match="API rate limit exceeded"):
+        fetch_github_releases(RELEASE_SOURCE, client_returning(403, b'{"message": "API rate limit exceeded for 1.2.3.4"}'))
