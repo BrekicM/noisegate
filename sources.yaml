@@ -45,6 +45,19 @@ sources:
   - {name: Google Cloud Training & Certifications, url: "https://cloudblog.withgoogle.com/topics/training-certifications/rss/", category: learning, tier: official}
   - {name: fast.ai, url: "https://www.fast.ai/index.xml", category: learning, tier: established}
 
+  # YouTube channels (Shorts are dropped by the collector)
+  - {name: Anthropic (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA", category: frontier, tier: official, max_items: 2}
+  - {name: Google DeepMind (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7jMXSY2xbc3KCAE0MHQ-A", category: frontier, tier: official, max_items: 2}
+  - {name: OpenAI (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A", category: frontier, tier: official, max_items: 2}
+  - {name: AI Explained (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw", category: frontier, tier: established, max_items: 2}
+  - {name: AI Engineer (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA", category: building, tier: established, max_items: 3}
+  - {name: IndyDevDan (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg", category: building, tier: community, max_items: 2}
+  - {name: Playwright (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC46Zj8pDH5tDosqm1gd7WTg", category: quality, tier: official, max_items: 2}
+  - {name: Automation Step by Step (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCTt7pyY-o0eltq14glaG5dg", category: quality, tier: community, max_items: 2}
+  - {name: Andrej Karpathy (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ", category: learning, tier: established, max_items: 2}
+  - {name: DeepLearning.AI (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCcIXc5mJsHVYTZR1maL5l9w", category: learning, tier: official, max_items: 2}
+  - {name: 3Blue1Brown (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw", category: learning, tier: established, max_items: 2}
+
 # Items from these domains are always dropped (paywalled or metered).
 paywalled_domains:
   - medium.com

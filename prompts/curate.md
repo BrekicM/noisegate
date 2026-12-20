@@ -51,6 +51,8 @@ opened. Certifications show their price; courses say "Free" or their price.
   (for search results, the site's name and your judgement of its tier)
 - `published`: date only (YYYY-MM-DD)
 - `type`: article | paper | release | tutorial | course | certification | video
+  (YouTube items are `video`; you only see their title and description, so pick one only when the
+  description shows real substance, and say what it covers, not what the title promises)
 - `level`: beginner | intermediate | advanced, for this reader
 - `summary`: at most 2 plain sentences on what it is
 - `why_it_matters`: 1 sentence on why this reader should care, tied to their move into AI engineering

@@ -50,6 +50,8 @@ def fetch_feed(source: Source, client: httpx.Client) -> list[RawItem]:
         link = entry.get("link", "")
         if published is None or not link.startswith(("http://", "https://")):
             continue
+        if "youtube.com/shorts/" in link:  # Shorts are too thin to be worth a digest slot
+            continue
         items.append(RawItem(
             title=EMAIL.sub("[email removed]", unescape(entry.get("title", ""))).strip(),
             url=link,

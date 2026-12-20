@@ -104,3 +104,26 @@ def test_fetch_source_dispatches_by_kind():
 def test_fetch_github_releases_error_includes_github_reason():
     with pytest.raises(FetchError, match="API rate limit exceeded"):
         fetch_github_releases(RELEASE_SOURCE, client_returning(403, b'{"message": "API rate limit exceeded for 1.2.3.4"}'))
+
+
+YOUTUBE_FEED = b"""<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+  <title>Example Channel</title>
+  <entry>
+    <title>Full talk: testing AI agents</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=abc123"/>
+    <published>2026-12-18T10:00:00+00:00</published>
+    <media:group><media:description>A 40-minute talk on agent evals.</media:description></media:group>
+  </entry>
+  <entry>
+    <title>One quick tip #shorts</title>
+    <link rel="alternate" href="https://www.youtube.com/shorts/xyz789"/>
+    <published>2026-12-19T10:00:00+00:00</published>
+  </entry>
+</feed>"""
+
+
+def test_fetch_feed_drops_youtube_shorts():
+    items = fetch_feed(SOURCE, client_returning(200, YOUTUBE_FEED))
+    assert [i.url for i in items] == ["https://www.youtube.com/watch?v=abc123"]
+    assert items[0].summary == "A 40-minute talk on agent evals."
