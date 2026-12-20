@@ -12,7 +12,7 @@ from jinja2 import Environment, PackageLoader
 
 from noisegate.config import load_path, load_sources
 from noisegate.health import SourceStats, load_history, source_health
-from noisegate.models import CATEGORY_LABELS, Digest, Item, PathConfig, RawBatch
+from noisegate.models import CATEGORY_LABELS, Digest, Item, PathConfig
 
 TEMPLATES = Path(__file__).parent / "templates"
 
@@ -64,14 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=Path("_site"))
     args = parser.parse_args(argv)
 
-    files = sorted(Path("data/digests").glob("*.json"), reverse=True)
-    digests = [Digest.model_validate_json(f.read_text(encoding="utf-8")) for f in files]
-    failed = 0
-    if digests:
-        raw_file = Path(f"data/raw/{digests[0].week}.json")
-        if raw_file.exists():
-            failed = len(RawBatch.model_validate_json(raw_file.read_text(encoding="utf-8")).failures)
-    raws, _ = load_history(Path("."))
+    raws, digests = load_history(Path("."))  # skips stray and unreadable files with a warning
+    digests.sort(key=lambda d: d.week, reverse=True)
+    failed = next((len(r.failures) for r in raws if digests and r.week == digests[0].week), 0)
     health = source_health(load_sources(Path("sources.yaml")), raws, digests)
     render_site(digests, load_path(Path("path.yaml")), failed, args.out, health=health, health_weeks=min(len(raws), 8))
     print(f"rendered {len(digests)} week(s) to {args.out}")

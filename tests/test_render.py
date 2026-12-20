@@ -119,3 +119,23 @@ def test_every_page_links_to_sources(tmp_path):
 def test_source_names_escaped_on_sources_page(tmp_path):
     html = sources_page(tmp_path, [stat("<script>x</script>")], weeks=4)
     assert "<script>x</script>" not in html and "&lt;script&gt;" in html
+
+
+def test_render_main_skips_stray_and_corrupt_data_files(tmp_path, monkeypatch):
+    import shutil as _shutil
+
+    from noisegate.render import main as render_main
+
+    repo = Path(__file__).resolve().parents[1]
+    for name in ("sources.yaml", "path.yaml"):
+        _shutil.copy(repo / name, tmp_path / name)
+    (tmp_path / "data/raw").mkdir(parents=True)
+    (tmp_path / "data/digests").mkdir(parents=True)
+    (tmp_path / "data/digests/2026-W51.json").write_text(digest().model_dump_json(), encoding="utf-8")
+    (tmp_path / "data/digests/notes.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "data/raw/2026-W51.json").write_text("{corrupt", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    assert render_main(["--out", "_site"]) == 0
+    assert "Week 51, 2026" in (tmp_path / "_site/index.html").read_text(encoding="utf-8")
+    assert (tmp_path / "_site/sources.html").exists()

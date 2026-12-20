@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   checks:
@@ -19,9 +18,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Only sources.yaml may change
         run: |
-          git fetch origin main
+          git fetch --no-tags origin main:refs/remotes/origin/main
           changed="$(git diff --name-only origin/main...HEAD)"
           echo "Changed files:"; echo "$changed"
           if [ "$changed" != "sources.yaml" ]; then
@@ -37,6 +37,9 @@ jobs:
 
   open-pr:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - name: Open the pull request if none is open
@@ -48,5 +51,10 @@ jobs:
             exit 0
           fi
           git log -1 --format=%b > pr-body.md
+          {
+            echo
+            echo "---"
+            echo "Before merging: check that **Files changed** lists only \`sources.yaml\`, and add any hosts above to the Noisegate environment."
+          } >> pr-body.md
           gh pr create --base main --head "$GITHUB_REF_NAME" \
             --title "Source review: ${GITHUB_REF_NAME#claude/source-review-}" --body-file pr-body.md
