@@ -1,0 +1,32 @@
+:root { --ink: #1d1d1f; --muted: #6b6b70; --line: #e3e3e8; --accent: #3b5bdb; --bg: #fafafa; --card: #fff; --warn: #c92a2a; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 860px; padding: 1rem; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--accent); }
+header { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 800; letter-spacing: .12em; text-decoration: none; color: var(--ink); }
+.week { color: var(--muted); }
+.archive { margin-left: auto; position: relative; }
+.archive summary { cursor: pointer; color: var(--accent); }
+.archive ul { position: absolute; right: 0; margin: .25rem 0 0; padding: .5rem 1rem; list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; white-space: nowrap; z-index: 1; }
+.banner { background: #fff0f0; color: var(--warn); border: 1px solid #ffc9c9; padding: .6rem .9rem; border-radius: 8px; }
+.path { margin: 1rem 0; padding: .8rem 1rem; background: #eef2ff; border-radius: 10px; }
+.path p { margin: .2rem 0; }
+.stage { color: var(--muted); font-size: .9rem; }
+.tabs { display: flex; gap: .4rem; flex-wrap: wrap; margin: 1rem 0; }
+.tabs a { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; background: var(--card); font-size: .92rem; }
+.count { color: var(--muted); }
+.cat { display: none; }
+.cat:target { display: block; }
+.cats:not(:has(.cat:target)) .cat:first-child { display: block; }
+.cat h2 { font-size: 1.15rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; margin: .8rem 0; }
+.card.top { border-color: var(--accent); }
+.card h3 { margin: .2rem 0; font-size: 1.05rem; }
+.card p { margin: .35rem 0; }
+.meta { font-size: .8rem; }
+.pick { color: var(--accent); font-weight: 700; margin-right: .3rem; }
+.tag { display: inline-block; padding: 0 .45rem; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+.source, .cost { color: var(--muted); font-size: .9rem; }
+.why { font-size: .95rem; }
+.empty { color: var(--muted); font-style: italic; }
+footer { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }

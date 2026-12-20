@@ -1,0 +1,93 @@
+# Your learning path: QA engineer -> Forward Deployed Engineer / AI engineer.
+# Move on by changing current_stage when a stage's "done_when" signs are true.
+# Prices are approximate (December 2026) and vary by country: check before booking an exam.
+current_stage: 1
+
+stages:
+  - number: 1
+    name: Python & Git foundations
+    goal: Write, test and version small Python programs with confidence.
+    done_when:
+      - You can write a script that reads a file, calls a function and prints a result.
+      - You can write and run a pytest test for your own code.
+      - You commit, branch and push with Git without looking up every command.
+    resources:
+      - {title: "CS50's Introduction to Programming with Python (Harvard)", url: "https://cs50.harvard.edu/python/", type: course, cost: "Free"}
+      - {title: "The official Python tutorial", url: "https://docs.python.org/3/tutorial/", type: tutorial}
+      - {title: "Automate the Boring Stuff with Python (free online book)", url: "https://automatetheboringstuff.com/", type: tutorial}
+      - {title: "pytest: Get started", url: "https://docs.pytest.org/en/stable/getting-started.html", type: tutorial}
+      - {title: "Pro Git book", url: "https://git-scm.com/book/en/v2", type: tutorial}
+      - {title: "GitHub Skills: hands-on Git and GitHub courses", url: "https://skills.github.com/", type: course, cost: "Free"}
+
+  - number: 2
+    name: APIs, data & how LLMs work
+    goal: Understand how LLMs work and call one from your own code.
+    done_when:
+      - You can explain tokens, context windows and why LLMs hallucinate.
+      - You have called the Claude API (or Claude Code headless) from a Python script.
+      - You can read and write JSON and call a REST API.
+    resources:
+      - {title: "Andrej Karpathy: Intro to Large Language Models", url: "https://www.youtube.com/watch?v=zjkBMFhNj_g", type: video}
+      - {title: "3Blue1Brown: Neural networks and transformers", url: "https://www.3blue1brown.com/topics/neural-networks", type: video}
+      - {title: "MDN: An overview of HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview", type: tutorial}
+      - {title: "Anthropic courses on GitHub (API fundamentals, prompting)", url: "https://github.com/anthropics/courses", type: course, cost: "Free"}
+      - {title: "Anthropic interactive prompt engineering tutorial", url: "https://github.com/anthropics/prompt-eng-interactive-tutorial", type: tutorial}
+      - {title: "Hugging Face LLM Course", url: "https://huggingface.co/learn/llm-course", type: course, cost: "Free"}
+      - {title: "Anthropic Academy (free courses)", url: "https://anthropic.skilljar.com/", type: course, cost: "Free"}
+
+  - number: 3
+    name: Building with Claude & agents
+    goal: Build small apps and agents that use tools, from a script to a working prototype.
+    done_when:
+      - You have built an app where Claude calls at least one tool you wrote.
+      - You can explain when to use a workflow versus an agent.
+      - You have connected an MCP server to Claude Code.
+    resources:
+      - {title: "Anthropic: Building effective agents", url: "https://www.anthropic.com/engineering/building-effective-agents", type: article}
+      - {title: "Claude Code documentation", url: "https://code.claude.com/docs", type: tutorial}
+      - {title: "Model Context Protocol: Getting started", url: "https://modelcontextprotocol.io/docs/getting-started/intro", type: tutorial}
+      - {title: "Claude cookbooks (runnable examples)", url: "https://github.com/anthropics/claude-cookbooks", type: tutorial}
+      - {title: "Hugging Face Agents Course", url: "https://huggingface.co/learn/agents-course", type: course, cost: "Free"}
+      - {title: "DeepLearning.AI short courses", url: "https://www.deeplearning.ai/short-courses/", type: course, cost: "Free"}
+
+  - number: 4
+    name: Evaluating & testing AI systems
+    goal: Turn your QA skills into AI quality skills, from automated tests to LLM evals and red teaming.
+    done_when:
+      - You have written an automated UI or API test suite (for example with Playwright).
+      - You have built an eval set for an LLM feature and measured it.
+      - You can name the main LLM security risks and how to test for them.
+    resources:
+      - {title: "Playwright: Getting started", url: "https://playwright.dev/docs/intro", type: tutorial}
+      - {title: "Hamel Husain: Your AI product needs evals", url: "https://hamel.dev/blog/posts/evals/", type: article}
+      - {title: "Eugene Yan: Task-specific LLM evals that do and don't work", url: "https://eugeneyan.com/writing/evals/", type: article}
+      - {title: "Claude docs: Create strong empirical evaluations", url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests", type: tutorial}
+      - {title: "promptfoo: Getting started with LLM evals", url: "https://www.promptfoo.dev/docs/getting-started/", type: tutorial}
+      - {title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/", type: article}
+
+  - number: 5
+    name: Shipping to production & enterprise integration
+    goal: Deploy AI apps that are reliable, observable and fit into a company's systems.
+    done_when:
+      - You have deployed an app with CI/CD (for example GitHub Actions).
+      - You can containerise a service with Docker.
+      - You can explain caching, cost control and monitoring for an LLM app.
+    resources:
+      - {title: "The Twelve-Factor App", url: "https://12factor.net/", type: article}
+      - {title: "Docker: Get started", url: "https://docs.docker.com/get-started/", type: tutorial}
+      - {title: "GitHub Actions documentation", url: "https://docs.github.com/en/actions", type: tutorial}
+      - {title: "FastAPI tutorial", url: "https://fastapi.tiangolo.com/tutorial/", type: tutorial}
+      - {title: "Martin Fowler: Emerging patterns in building GenAI products", url: "https://martinfowler.com/articles/gen-ai-patterns/", type: article}
+      - {title: "Chip Huyen: Building a generative AI platform", url: "https://huyenchip.com/2024/07/25/genai-platform.html", type: article}
+
+  - number: 6
+    name: Certifications employers recognise
+    goal: Prove your skills with certifications that match FDE and AI engineering roles.
+    done_when:
+      - You hold at least one AI-focused testing certification and one cloud AI certification.
+    resources:
+      - {title: "ISTQB Certified Tester AI Testing (CT-AI)", url: "https://www.istqb.org/certifications/certified-tester-ai-testing-ct-ai/", type: certification, cost: "Exam fee varies by country (~€200–300) · syllabus free"}
+      - {title: "ISTQB Certified Tester Testing with Generative AI (CT-GenAI)", url: "https://istqb.org/certifications/gen-ai/", type: certification, cost: "Exam fee varies by country (~€200–300) · syllabus free"}
+      - {title: "AWS Certified AI Practitioner", url: "https://aws.amazon.com/certification/certified-ai-practitioner/", type: certification, cost: "Exam ~$100 · AWS Skill Builder prep free"}
+      - {title: "Microsoft Azure AI Engineer Associate (AI-102)", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-engineer/", type: certification, cost: "Exam ~$165 · Microsoft Learn prep free"}
+      - {title: "Google Cloud Generative AI Leader", url: "https://cloud.google.com/learn/certification/generative-ai-leader", type: certification, cost: "Exam ~$99 · prep path free"}

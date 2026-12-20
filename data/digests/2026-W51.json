@@ -1,0 +1,243 @@
+{
+  "week": "2026-W51",
+  "generated_at": "2026-12-20T19:28:26Z",
+  "status": "ok",
+  "next_step": {
+    "stage": 1,
+    "stage_name": "Python & Git foundations",
+    "text": "Start CS50P: watch Lecture 0 (Functions, Variables), solve Problem Set 0, and push your solutions to a new GitHub repo.",
+    "url": "https://cs50.harvard.edu/python/",
+    "item_id": null
+  },
+  "categories": {
+    "frontier": [
+      {
+        "id": "frontier-1",
+        "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
+        "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+        "source": "Ars Technica AI",
+        "source_tier": "established",
+        "published": "2026-12-18",
+        "type": "article",
+        "level": "beginner",
+        "summary": "Google released Gemini Helium, replacing Gemini 4 Hydrogen after only a month. It scores higher while using fewer tokens.",
+        "why_it_matters": "Model generations now turn over monthly, so the skill that lasts is building apps that can swap models easily, not betting on one.",
+        "top_pick": true
+      },
+      {
+        "id": "frontier-2",
+        "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+        "url": "https://latent.space/p/ainews-gpt-live-1-2/",
+        "source": "Latent Space",
+        "source_tier": "established",
+        "published": "2026-12-19",
+        "type": "article",
+        "level": "intermediate",
+        "summary": "OpenAI, Google and Thinking Machines all shipped live, full-duplex voice and video models in the same week. The roundup compares what each can do.",
+        "why_it_matters": "Real-time voice and video agents are becoming a standard building block that clients will ask FDEs to integrate.",
+        "top_pick": false
+      },
+      {
+        "id": "frontier-3",
+        "title": "Introducing Claude Conjectures",
+        "url": "https://www.anthropic.com/conjectures",
+        "source": "Anthropic News",
+        "source_tier": "official",
+        "published": "2026-12-17",
+        "type": "article",
+        "level": "beginner",
+        "summary": "Anthropic introduced Claude Conjectures: Claude searches public scientific data for research leads, with up to $100M to test them.",
+        "why_it_matters": "It shows where frontier labs think agents create value next: long-running, tool-heavy research work.",
+        "top_pick": false
+      },
+      {
+        "id": "frontier-4",
+        "title": "Open models had a moment this year: Here's what you need to know about them.",
+        "url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
+        "source": "Ars Technica AI",
+        "source_tier": "established",
+        "published": "2026-12-17",
+        "type": "article",
+        "level": "beginner",
+        "summary": "Experts explain why 2026 was a big year for open-weight models and how open models differ from open-source software.",
+        "why_it_matters": "Enterprise clients often ask for open models for cost or privacy, so you need to know the trade-offs.",
+        "top_pick": false
+      }
+    ],
+    "building": [
+      {
+        "id": "building-1",
+        "title": "Top 5 AI Software Development Trends of 2026",
+        "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+        "source": "Latent Space",
+        "source_tier": "established",
+        "published": "2026-12-17",
+        "type": "article",
+        "level": "beginner",
+        "summary": "Latent Space's picks for the defining AI engineering trends of 2026, from agent factories to token-cost discipline.",
+        "why_it_matters": "A one-page map of what AI engineers actually spend their time on, useful for deciding what to learn next.",
+        "top_pick": true
+      },
+      {
+        "id": "building-2",
+        "title": "v2.1.353",
+        "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+        "source": "Claude Code releases",
+        "source_tier": "official",
+        "published": "2026-12-18",
+        "type": "release",
+        "level": "intermediate",
+        "summary": "Claude Code v2.1.353 makes skills from MCP servers generally available, among other changes.",
+        "why_it_matters": "You already use Claude Code; MCP-provided skills are how teams package reusable tools for agents, a core FDE skill.",
+        "top_pick": false
+      },
+      {
+        "id": "building-3",
+        "title": "Agents Are Going Async",
+        "url": "https://www.langchain.com/blog/agents-are-going-async",
+        "source": "LangChain Blog",
+        "source_tier": "official",
+        "published": "2026-12-18",
+        "type": "article",
+        "level": "intermediate",
+        "summary": "Async subagents let an agent stay responsive while background workers run long tasks. The post walks through how the pattern works.",
+        "why_it_matters": "Knowing agent architecture patterns like this is what separates calling an API from engineering an agent system.",
+        "top_pick": false
+      },
+      {
+        "id": "building-4",
+        "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+        "source": "AWS Machine Learning Blog",
+        "source_tier": "official",
+        "published": "2026-12-18",
+        "type": "article",
+        "level": "intermediate",
+        "summary": "AWS explains how to see what each AI agent costs at runtime with Bedrock AgentCore.",
+        "why_it_matters": "Cost visibility is one of the first questions enterprise clients ask an FDE about agents in production.",
+        "top_pick": false
+      },
+      {
+        "id": "building-5",
+        "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+        "url": "https://latent.space/p/langchain-agents/",
+        "source": "Latent Space",
+        "source_tier": "established",
+        "published": "2026-12-17",
+        "type": "video",
+        "level": "intermediate",
+        "summary": "A conversation with LangChain's Harrison Chase and Julia Schottenstein on the state of agent engineering, including how agents fail.",
+        "why_it_matters": "Hearing how practitioners debug and constrain agents maps directly onto your QA instincts.",
+        "top_pick": false
+      }
+    ],
+    "quality": [
+      {
+        "id": "quality-1",
+        "title": "Lies, Damned Lies, and AI Benchmarks",
+        "url": "https://hamel.dev/blog/posts/benchmarks/",
+        "source": "Hamel Husain",
+        "source_tier": "established",
+        "published": "2026-12-17",
+        "type": "article",
+        "level": "intermediate",
+        "summary": "Hamel Husain digs into how public AI benchmarks mislead and what to measure instead.",
+        "why_it_matters": "Being the person who can tell a real eval from a misleading benchmark is the clearest bridge from QA to AI engineering.",
+        "top_pick": true
+      },
+      {
+        "id": "quality-2",
+        "title": "The Proof Gap: The State of Test Automation 2027",
+        "url": "https://testguild.com/state-of-test-automation-2027/",
+        "source": "TestGuild",
+        "source_tier": "established",
+        "published": "2026-12-16",
+        "type": "article",
+        "level": "beginner",
+        "summary": "TestGuild's 2027 test automation survey covers AI adoption, Playwright's rise and the maintenance gap.",
+        "why_it_matters": "Shows where the QA field is heading and which skills employers are moving toward.",
+        "top_pick": false
+      },
+      {
+        "id": "quality-3",
+        "title": "Playwright MCP vs AI Testing Agents: The Runner Is Only the Hands with Dan Belcher",
+        "url": "https://testguild.com/podcast/a616-dan/",
+        "source": "TestGuild",
+        "source_tier": "established",
+        "published": "2026-12-15",
+        "type": "video",
+        "level": "intermediate",
+        "summary": "A podcast episode comparing Playwright MCP with AI testing agents, arguing the test runner is only the hands. Sponsored by mabl.",
+        "why_it_matters": "Directly about how AI is changing UI test automation, the area closest to your current work.",
+        "top_pick": false
+      },
+      {
+        "id": "quality-4",
+        "title": "How to use evals to make GitHub Copilot more effective",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+        "source": "GitHub Blog AI & ML",
+        "source_tier": "official",
+        "published": "2026-12-16",
+        "type": "tutorial",
+        "level": "beginner",
+        "summary": "A step-by-step GitHub guide to writing evals that make Copilot skills more reliable.",
+        "why_it_matters": "A hands-on introduction to evals using a tool you can try today.",
+        "top_pick": false
+      },
+      {
+        "id": "quality-5",
+        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+        "url": "https://latent.space/p/harbor/",
+        "source": "Latent Space",
+        "source_tier": "established",
+        "published": "2026-12-15",
+        "type": "video",
+        "level": "advanced",
+        "summary": "How the team behind Terminal-Bench built Harbor, now a standard harness for evaluating AI agents.",
+        "why_it_matters": "Agent evaluation is a fast-growing specialty where testing experience is a real advantage.",
+        "top_pick": false
+      }
+    ],
+    "learning": [
+      {
+        "id": "learning-1",
+        "title": "Build an LLM RAG Chatbot With LangChain",
+        "url": "https://realpython.com/build-llm-rag-chatbot-with-langchain/",
+        "source": "Real Python",
+        "source_tier": "established",
+        "published": "2026-12-20",
+        "type": "tutorial",
+        "level": "intermediate",
+        "summary": "Build a retrieval-augmented (RAG) chatbot in Python with LangChain and Neo4j, step by step.",
+        "why_it_matters": "RAG is the most common pattern in enterprise AI apps, and this tutorial has you build one end to end.",
+        "top_pick": true
+      },
+      {
+        "id": "learning-2",
+        "title": "How to Handle Errors and Retries in n8n Workflows",
+        "url": "https://www.freecodecamp.org/news/n8n-error-handling-and-retries/",
+        "source": "freeCodeCamp News",
+        "source_tier": "established",
+        "published": "2026-12-18",
+        "type": "tutorial",
+        "level": "beginner",
+        "summary": "How to make n8n workflows handle errors and retries so they behave in production the way they did in testing.",
+        "why_it_matters": "Combines your interest in visual automation with the QA mindset of designing for failure.",
+        "top_pick": false
+      },
+      {
+        "id": "learning-3",
+        "title": "Introducing Contributor Cohorts",
+        "url": "https://www.freecodecamp.org/news/introducing-contributor-cohorts/",
+        "source": "freeCodeCamp News",
+        "source_tier": "established",
+        "published": "2026-12-16",
+        "type": "article",
+        "level": "beginner",
+        "summary": "freeCodeCamp launched Contributor Cohorts, a guided programme for first-time open-source contributors.",
+        "why_it_matters": "Open-source contributions are visible proof of coding skill for someone changing roles.",
+        "top_pick": false
+      }
+    ]
+  }
+}

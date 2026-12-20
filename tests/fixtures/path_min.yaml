@@ -1,0 +1,11 @@
+current_stage: 1
+stages:
+  - number: 1
+    name: Python & Git foundations
+    goal: Write and version small Python scripts.
+    done_when: [You can write a script that reads a file.]
+    resources:
+      - title: Example Python course
+        url: https://learn.example.com/python
+        type: course
+        cost: Free

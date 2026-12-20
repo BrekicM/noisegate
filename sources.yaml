@@ -1,0 +1,71 @@
+# Approved sources. Every source must be free to read and expose RSS/Atom.
+# tier: official (vendor/project) | established (recognised publication/expert) | community
+sources:
+  # --- Frontier models & AI advances ---
+  - {name: OpenAI News, url: "https://openai.com/news/rss.xml", category: frontier, tier: official}
+  - {name: Google DeepMind Blog, url: "https://deepmind.google/blog/rss.xml", category: frontier, tier: official}
+  - {name: Google Research Blog, url: "https://research.google/blog/rss/", category: frontier, tier: official}
+  - {name: Microsoft Research Blog, url: "https://www.microsoft.com/en-us/research/feed/", category: frontier, tier: official, max_items: 5}
+  - {name: Hugging Face Blog, url: "https://huggingface.co/blog/feed.xml", category: frontier, tier: official}
+  - {name: Import AI, url: "https://importai.substack.com/feed", category: frontier, tier: established}
+  - {name: Interconnects, url: "https://www.interconnects.ai/feed", category: frontier, tier: established}
+  - {name: Ars Technica AI, url: "https://arstechnica.com/ai/feed/", category: frontier, tier: established}
+  # arXiv via its search API (the RSS feeds are empty on weekends); filtered to language-model papers.
+  - {name: arXiv cs.CL (language models), url: "https://export.arxiv.org/api/query?search_query=cat:cs.CL+AND+abs:%22language+model%22&sortBy=submittedDate&sortOrder=descending&max_results=25", category: frontier, tier: established, max_items: 5}
+  # Anthropic publishes no RSS; this community mirror scrapes the official pages (content is official).
+  - {name: Anthropic News, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", category: frontier, tier: official}
+  # --- Building with AI ---
+  - {name: Simon Willison, url: "https://simonwillison.net/atom/everything/", category: building, tier: established}
+  - {name: Latent Space, url: "https://www.latent.space/feed", category: building, tier: established}
+  - {name: Claude Code releases, url: "https://github.com/anthropics/claude-code/releases.atom", category: building, tier: official, max_items: 3}
+  - {name: GitHub Blog AI & ML, url: "https://github.blog/ai-and-ml/feed/", category: building, tier: official}
+  - {name: AWS Machine Learning Blog, url: "https://aws.amazon.com/blogs/machine-learning/feed/", category: building, tier: official, max_items: 5}
+  - {name: Martin Fowler, url: "https://martinfowler.com/feed.atom", category: building, tier: established}
+  - {name: Eugene Yan, url: "https://eugeneyan.com/rss/", category: building, tier: established}
+  - {name: Chip Huyen, url: "https://huyenchip.com/feed.xml", category: building, tier: established}
+  - {name: LangChain Blog, url: "https://blog.langchain.com/rss.xml", category: building, tier: official, max_items: 5}
+  - {name: Anthropic Engineering, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", category: building, tier: official}
+  - {name: Hacker News LLM (150+ points), url: "https://hnrss.org/newest?q=LLM&points=150", category: building, tier: community}
+  - {name: MCP releases, url: "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom", category: building, tier: official, max_items: 3}
+  # --- AI in quality engineering ---
+  - {name: Google Testing Blog, url: "https://testing.googleblog.com/feeds/posts/default", category: quality, tier: official}
+  - {name: Playwright releases, url: "https://github.com/microsoft/playwright/releases.atom", category: quality, tier: official, max_items: 3}
+  - {name: Hamel Husain, url: "https://hamel.dev/index.xml", category: quality, tier: established}
+  - {name: Promptfoo Blog, url: "https://www.promptfoo.dev/blog/rss.xml", category: quality, tier: official}
+  - {name: arXiv cs.SE (LLMs), url: "https://export.arxiv.org/api/query?search_query=cat:cs.SE+AND+abs:LLM&sortBy=submittedDate&sortOrder=descending&max_results=25", category: quality, tier: established, max_items: 5}
+  - {name: TestGuild, url: "https://testguild.com/feed/", category: quality, tier: established}
+  - {name: EvilTester, url: "https://www.eviltester.com/index.xml", category: quality, tier: community}
+  - {name: DevelopSense, url: "https://developsense.com/feed", category: quality, tier: established}
+  - {name: Angie Jones, url: "https://angiejones.tech/feed/", category: quality, tier: established}
+  # --- Learning path & certifications ---
+  - {name: freeCodeCamp News, url: "https://www.freecodecamp.org/news/rss/", category: learning, tier: established, max_items: 5}
+  - {name: Real Python, url: "https://realpython.com/atom.xml", category: learning, tier: established, max_items: 5}
+  - {name: AWS Training & Certification Blog, url: "https://aws.amazon.com/blogs/training-and-certification/feed/", category: learning, tier: official}
+  - {name: Google Cloud Training & Certifications, url: "https://cloudblog.withgoogle.com/topics/training-certifications/rss/", category: learning, tier: official}
+  - {name: fast.ai, url: "https://www.fast.ai/index.xml", category: learning, tier: established}
+
+# Items from these domains are always dropped (paywalled or metered).
+paywalled_domains:
+  - medium.com
+  - towardsdatascience.com
+  - wsj.com
+  - ft.com
+  - bloomberg.com
+  - theinformation.com
+  - nytimes.com
+  - technologyreview.com
+  - businessinsider.com
+  - economist.com
+
+# The only domains the curator may search for the Learning category.
+training_allowlist:
+  - anthropic.com
+  - deeplearning.ai
+  - learn.microsoft.com
+  - cloud.google.com
+  - skills.google
+  - aws.amazon.com
+  - istqb.org
+  - freecodecamp.org
+  - huggingface.co
+  - coursera.org

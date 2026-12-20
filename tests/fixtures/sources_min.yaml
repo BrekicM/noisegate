@@ -1,0 +1,12 @@
+sources:
+  - name: Example Blog
+    url: https://blog.example.com/feed.xml
+    category: building
+    tier: official
+  - name: Example Papers
+    url: https://papers.example.org/rss
+    category: frontier
+    tier: established
+    max_items: 5
+paywalled_domains: [paywall.example.com]
+training_allowlist: [learn.example.com]

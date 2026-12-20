@@ -1,0 +1,27 @@
+name: email
+
+on:
+  schedule:
+    # Monday 06:00 UTC (GitHub cron is UTC-only; local time shifts by an hour with daylight saving).
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python -m noisegate.mailer
+        env:
+          NOISEGATE_SMTP_USER: ${{ secrets.NOISEGATE_SMTP_USER }}
+          NOISEGATE_SMTP_PASSWORD: ${{ secrets.NOISEGATE_SMTP_PASSWORD }}
+          NOISEGATE_EMAIL_TO: ${{ secrets.NOISEGATE_EMAIL_TO }}
+          NOISEGATE_SITE_URL: https://brekicm.github.io/noisegate/
+          NOISEGATE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions

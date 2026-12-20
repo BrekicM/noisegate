@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example Blog</title>
+  <id>urn:example:blog</id>
+  <updated>2026-12-18T10:00:00Z</updated>
+  <entry>
+    <title>New &lt;b&gt;agent&lt;/b&gt; patterns</title>
+    <link href="https://blog.example.com/agents"/>
+    <id>urn:example:1</id>
+    <updated>2026-12-18T10:00:00Z</updated>
+    <summary type="html">&lt;p&gt;How to build &lt;em&gt;agents&lt;/em&gt; well.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Testing LLM apps</title>
+    <link href="https://blog.example.com/testing"/>
+    <id>urn:example:2</id>
+    <published>2026-12-16T08:00:00Z</published>
+    <summary>Evals for QA engineers. Contact: jane.doe@example.org</summary>
+  </entry>
+  <entry>
+    <title>About us</title>
+    <link href="https://blog.example.com/about"/>
+    <id>urn:example:3</id>
+    <summary>Undated evergreen page.</summary>
+  </entry>
+</feed>

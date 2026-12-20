@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noisegate · {{ digest.week | week_label }}</title>
+  <link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ root }}index.html">NOISEGATE</a>
+  <span class="week">{{ digest.week | week_label }}</span>
+  <details class="archive">
+    <summary>Archive</summary>
+    <ul>
+      {% for week in weeks %}<li><a href="{{ root }}weeks/{{ week }}.html">{{ week | week_label }}</a></li>{% endfor %}
+    </ul>
+  </details>
+</header>
+
+{% if digest.status == "failed" %}
+<p class="banner">This week's run failed. Showing it as-is.</p>
+{% endif %}
+
+{% if digest.next_step %}
+<section class="path">
+  <p class="stage">Your path: Stage {{ digest.next_step.stage }} of {{ path.stages | length }} · {{ digest.next_step.stage_name }}</p>
+  <p class="step"><strong>This week's step:</strong> <a href="{{ digest.next_step.url }}">{{ digest.next_step.text }}</a></p>
+</section>
+{% endif %}
+
+<nav class="tabs">
+  {% for key, label in categories.items() %}<a href="#{{ key }}">{{ label }} <span class="count">{{ digest.categories[key] | length }}</span></a>{% endfor %}
+</nav>
+
+<main class="cats">
+  {% for key, label in categories.items() %}
+  <section class="cat" id="{{ key }}">
+    <h2>{{ label }}</h2>
+    {% for item in digest.categories[key] | ordered %}
+    <article class="card{% if item.top_pick %} top{% endif %}">
+      <p class="meta">
+        {% if item.top_pick %}<span class="pick">★ Top pick</span>{% endif %}
+        <span class="tag">{{ item.level | capitalize }}</span>
+        <span class="tag">{{ item.source_tier | capitalize }}</span>
+        <span class="tag">{{ item.type | capitalize }}</span>
+      </p>
+      <h3><a href="{{ item.url }}">{{ item.title }}</a></h3>
+      <p class="source">{{ item.source }} · {{ item.published.strftime("%d %b %Y") }}</p>
+      <p>{{ item.summary }}</p>
+      <p class="why"><strong>Why it matters:</strong> {{ item.why_it_matters }}</p>
+      {% if item.cost %}<p class="cost">Cost: {{ item.cost }}</p>{% endif %}
+    </article>
+    {% else %}
+    <p class="empty">Nothing worth your time here this week.</p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</main>
+
+<footer>
+  {% if failed_sources %}<p>{{ failed_sources }} sources failed this week.</p>{% endif %}
+  <p>Curated by Claude from free, trusted sources. Generated {{ digest.generated_at.strftime("%d %b %Y %H:%M UTC") }}.</p>
+</footer>
+</body>
+</html>
