@@ -1,12 +1,15 @@
 """Live-check the sources a review branch adds or changes, compared with a base ref.
 
 Usage: python -m noisegate.review_check <base_ref>     (for example origin/main)
-Exit 1 if any new or changed source fails to fetch or returns nothing.
+Prints each one's newest item date. Exit 1 if any fails to fetch, returns nothing,
+or has posted nothing for over a year.
 """
 
 import subprocess
 import sys
 from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -15,7 +18,7 @@ import yaml
 from noisegate.collect import USER_AGENT
 from noisegate.config import load_sources
 from noisegate.fetch import FetchError, fetch_source
-from noisegate.models import Source, SourcesConfig
+from noisegate.models import RawItem, Source, SourcesConfig
 
 
 def changed_sources(old: SourcesConfig, new: SourcesConfig) -> list[Source]:
@@ -24,18 +27,41 @@ def changed_sources(old: SourcesConfig, new: SourcesConfig) -> list[Source]:
     return [s for s in new.sources if (s.url, s.kind) not in known]
 
 
-def check(sources: list[Source], fetcher: Callable[[Source], list]) -> list[str]:
-    """One failure line per source that errors or returns no items."""
-    failures = []
+STALE_AFTER = timedelta(days=365)
+
+
+@dataclass
+class CheckResult:
+    source: Source
+    newest: datetime | None
+    problem: str | None
+
+
+def check(sources: list[Source], fetcher: Callable[[Source], list[RawItem]], now: datetime) -> list[CheckResult]:
+    """One result per source: its newest item's date, and a problem if it errors,
+    returns nothing, or has posted nothing for over a year."""
+    results = []
     for source in sources:
         try:
             items = fetcher(source)
         except FetchError as exc:
-            failures.append(f"{source.name}: {exc}")
+            results.append(CheckResult(source, None, str(exc)))
             continue
         if not items:
-            failures.append(f"{source.name}: returned no items")
-    return failures
+            results.append(CheckResult(source, None, "returned no items"))
+            continue
+        newest = max(i.published for i in items)
+        problem = None
+        if now - newest > STALE_AFTER:
+            problem = f"newest item is from {newest:%Y-%m-%d}, over a year old"
+        results.append(CheckResult(source, newest, problem))
+    return results
+
+
+def format_line(result: CheckResult) -> str:
+    if result.problem:
+        return f"FAIL  {result.source.name}: {result.problem}  {result.source.url}"
+    return f"OK    {result.source.name}  (newest {result.newest:%Y-%m-%d})  {result.source.url}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -51,12 +77,10 @@ def main(argv: list[str] | None = None) -> int:
         print("no new or changed sources")
         return 0
     with httpx.Client(headers={"User-Agent": USER_AGENT}) as client:
-        failures = check(changed, lambda s: fetch_source(s, client))
-    for source in changed:
-        failed = next((f for f in failures if f.startswith(f"{source.name}: ")), None)
-        print(f"FAIL  {failed}" if failed else f"OK    {source.name}  {source.url}")
-    return 1 if failures else 0
-
+        results = check(changed, lambda s: fetch_source(s, client), datetime.now(UTC))
+    for result in results:
+        print(format_line(result))
+    return 1 if any(r.problem for r in results) else 0
 
 if __name__ == "__main__":
     sys.exit(main())

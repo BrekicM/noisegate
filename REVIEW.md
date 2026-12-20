@@ -25,6 +25,8 @@ the pull request that GitHub opens for it.
   training and certifications for people new to software engineering.
 - Has a machine-readable feed: RSS/Atom, a GitHub releases API URL (`kind: github_releases`), or a YouTube channel
   feed (`https://www.youtube.com/feeds/videos.xml?channel_id=UC...`).
+- Active: its newest item is less than a year old. The pull-request check fails any new or changed source
+  that has posted nothing for over a year.
 
 **Steps**
 1. Install: `pip install -e ".[dev]"`
