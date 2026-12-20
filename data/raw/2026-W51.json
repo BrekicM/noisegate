@@ -1,6 +1,6 @@
 {
   "week": "2026-W51",
-  "collected_at": "2026-12-20T20:44:56.937954Z",
+  "collected_at": "2026-12-20T20:50:05.112400Z",
   "items": [
     {
       "title": "Python's deque: Implement Efficient Queues and Stacks",
@@ -1014,15 +1014,15 @@
   "failures": [
     {
       "source": "Claude Code releases",
-      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://api.github.com/repos/anthropics/claude-code/releases?per_page=10'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      "error": "HTTP 403: {\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to "
     },
     {
       "source": "MCP releases",
-      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=10'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      "error": "HTTP 403: {\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to "
     },
     {
       "source": "Playwright releases",
-      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://api.github.com/repos/microsoft/playwright/releases?per_page=10'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+      "error": "HTTP 403: {\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to "
     }
   ]
 }
