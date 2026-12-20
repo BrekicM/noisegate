@@ -79,3 +79,43 @@ def test_feed_html_is_escaped(tmp_path):
     html = render(tmp_path, [digest(frontier=[item("frontier-1", "<script>alert(1)</script>", top_pick=True)])])
     assert "<script>alert" not in html
     assert "&lt;script&gt;" in html
+
+
+# --- Sources page -------------------------------------------------------------
+
+from noisegate.health import SourceStats  # noqa: E402
+
+
+def stat(name: str, flags: tuple[str, ...] = (), collected: int = 3) -> SourceStats:
+    return SourceStats(name=name, category="frontier", tier="official", collected=collected, picked=1,
+                       failed_weeks=0, newest=date(2026, 12, 18), flags=flags)
+
+
+def sources_page(tmp_path: Path, health: list[SourceStats], weeks: int) -> str:
+    render_site([digest()], PATH, 0, tmp_path, health=health, health_weeks=weeks)
+    return (tmp_path / "sources.html").read_text(encoding="utf-8")
+
+
+def test_sources_page_lists_sources_and_flags(tmp_path):
+    html = sources_page(tmp_path, [stat("Quiet Blog", ("Quiet",), collected=0), stat("Busy Blog")], weeks=5)
+    assert "Quiet Blog" in html and "Busy Blog" in html and "Quiet" in html
+    assert "Last 5 weeks" in html
+    assert 'class="flagged"' in html
+    assert "Flags appear once" not in html
+
+
+def test_sources_page_says_flags_need_4_weeks(tmp_path):
+    html = sources_page(tmp_path, [stat("Busy Blog")], weeks=1)
+    assert "Flags appear once there are 4 weeks of data" in html
+
+
+def test_every_page_links_to_sources(tmp_path):
+    render_site([digest()], PATH, 0, tmp_path)
+    assert 'href="sources.html"' in (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'href="../sources.html"' in (tmp_path / "weeks" / "2026-W51.html").read_text(encoding="utf-8")
+    assert (tmp_path / "sources.html").exists()
+
+
+def test_source_names_escaped_on_sources_page(tmp_path):
+    html = sources_page(tmp_path, [stat("<script>x</script>")], weeks=4)
+    assert "<script>x</script>" not in html and "&lt;script&gt;" in html

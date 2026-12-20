@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noisegate · Sources</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">NOISEGATE</a>
+  <span class="week">Sources</span>
+</header>
+
+<section class="sources">
+  <p class="stage">Last {{ weeks }} week{{ "" if weeks == 1 else "s" }} of data. Flags: <strong>Failing</strong> (failed in 2 of the
+    last 4 weeks), <strong>Quiet</strong> (nothing new), <strong>Never picked</strong> (10+ collected, none picked).</p>
+  {% if weeks < 4 %}<p class="empty">Flags appear once there are 4 weeks of data.</p>{% endif %}
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Source</th><th>Category</th><th>Tier</th><th>Collected</th><th>Picked</th><th>Failed weeks</th><th>Newest</th><th>Flags</th></tr></thead>
+    <tbody>
+    {% for s in health %}
+      <tr{% if s.flags %} class="flagged"{% endif %}>
+        <td>{{ s.name }}</td><td>{{ categories[s.category] }}</td><td>{{ s.tier }}</td>
+        <td>{{ s.collected }}</td><td>{{ s.picked }}</td><td>{{ s.failed_weeks }}</td>
+        <td>{{ s.newest.strftime("%d %b") if s.newest else "—" }}</td><td>{{ s.flags | join(", ") }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<footer>
+  <p>Counts come from the saved weekly collections and digests. Source changes are proposed monthly as a pull request.</p>
+</footer>
+</body>
+</html>

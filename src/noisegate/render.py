@@ -10,7 +10,8 @@ from pathlib import Path
 
 from jinja2 import Environment, PackageLoader
 
-from noisegate.config import load_path
+from noisegate.config import load_path, load_sources
+from noisegate.health import SourceStats, load_history, source_health
 from noisegate.models import CATEGORY_LABELS, Digest, Item, PathConfig, RawBatch
 
 TEMPLATES = Path(__file__).parent / "templates"
@@ -34,8 +35,12 @@ def _env() -> Environment:
     return env
 
 
-def render_site(digests: list[Digest], path: PathConfig, failed_sources: int, out_dir: Path) -> None:
-    """Write index.html (latest digest), weeks/<week>.html for each digest, and style.css. `digests` is newest first."""
+def render_site(digests: list[Digest], path: PathConfig, failed_sources: int, out_dir: Path,
+                health: list[SourceStats] | None = None, health_weeks: int = 0) -> None:
+    """Write index.html (latest digest), weeks/<week>.html for each digest, sources.html and style.css.
+
+    `digests` is newest first; `health_weeks` is how many weeks of data `health` covers.
+    """
     out_dir = Path(out_dir)
     (out_dir / "weeks").mkdir(parents=True, exist_ok=True)
     template = _env().get_template("week.html.j2")
@@ -48,6 +53,9 @@ def render_site(digests: list[Digest], path: PathConfig, failed_sources: int, ou
     if digests:
         index = template.render(digest=digests[0], root="", failed_sources=failed_sources, **common)
         (out_dir / "index.html").write_text(index, encoding="utf-8")
+    sources = _env().get_template("sources.html.j2").render(health=health or [], weeks=health_weeks,
+                                                           categories=CATEGORY_LABELS)
+    (out_dir / "sources.html").write_text(sources, encoding="utf-8")
     shutil.copyfile(TEMPLATES / "style.css", out_dir / "style.css")
 
 
@@ -63,7 +71,9 @@ def main(argv: list[str] | None = None) -> int:
         raw_file = Path(f"data/raw/{digests[0].week}.json")
         if raw_file.exists():
             failed = len(RawBatch.model_validate_json(raw_file.read_text(encoding="utf-8")).failures)
-    render_site(digests, load_path(Path("path.yaml")), failed, args.out)
+    raws, _ = load_history(Path("."))
+    health = source_health(load_sources(Path("sources.yaml")), raws, digests)
+    render_site(digests, load_path(Path("path.yaml")), failed, args.out, health=health, health_weeks=min(len(raws), 8))
     print(f"rendered {len(digests)} week(s) to {args.out}")
     return 0
 
