@@ -11,7 +11,7 @@ from pathlib import Path
 from jinja2 import Environment, PackageLoader
 
 from noisegate.config import load_path, load_sources
-from noisegate.health import SourceStats, load_history, source_health
+from noisegate.health import SourceStats, load_history, source_health, weeks_covered
 from noisegate.models import CATEGORY_LABELS, Digest, Item, PathConfig
 
 TEMPLATES = Path(__file__).parent / "templates"
@@ -54,7 +54,7 @@ def render_site(digests: list[Digest], path: PathConfig, failed_sources: int, ou
         index = template.render(digest=digests[0], root="", failed_sources=failed_sources, **common)
         (out_dir / "index.html").write_text(index, encoding="utf-8")
     sources = _env().get_template("sources.html.j2").render(health=health or [], weeks=health_weeks,
-                                                           categories=CATEGORY_LABELS)
+                                                           categories=CATEGORY_LABELS, has_home=bool(digests))
     (out_dir / "sources.html").write_text(sources, encoding="utf-8")
     shutil.copyfile(TEMPLATES / "style.css", out_dir / "style.css")
 
@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     digests.sort(key=lambda d: d.week, reverse=True)
     failed = next((len(r.failures) for r in raws if digests and r.week == digests[0].week), 0)
     health = source_health(load_sources(Path("sources.yaml")), raws, digests)
-    render_site(digests, load_path(Path("path.yaml")), failed, args.out, health=health, health_weeks=min(len(raws), 8))
+    render_site(digests, load_path(Path("path.yaml")), failed, args.out, health=health, health_weeks=weeks_covered(raws))
     print(f"rendered {len(digests)} week(s) to {args.out}")
     return 0
 

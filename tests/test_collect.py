@@ -79,3 +79,11 @@ def test_collect_global_cap_150():
     batch = collect(config(*sources), NOW, fetcher_for(mapping))
     assert len(batch.items) == 150
     assert not [i.url for i in batch.items if i.url.endswith(("/8", "/9"))]  # oldest dropped
+
+
+def test_collect_counts_new_items_per_source_before_limits():
+    a_items = [item("a", f"https://a.example.com/{k}") for k in range(4)] + [item("a", "https://a.example.com/old", days_ago=10)]
+    fetch = fetcher_for({"a": a_items, "b": [], "c": RuntimeError("timeout")})
+    batch = collect(config(src("a", max_items=2), src("b"), src("c")), NOW, fetch)
+    assert len(batch.items) == 2
+    assert batch.found == {"a": 4, "b": 0}  # failed sources are left out; old items don't count

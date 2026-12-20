@@ -13,6 +13,7 @@ from noisegate.config import load_sources
 from noisegate.models import Digest, RawBatch, SourcesConfig
 
 WEEK_FILE = re.compile(r"^\d{4}-W\d{2}$")
+WINDOW = 8  # weeks of history the Sources page and the monthly review look at
 MIN_WEEKS_FOR_FLAGS = 4
 FAILING_LOOKBACK = 4
 NEVER_PICKED_MIN = 10
@@ -30,8 +31,13 @@ class SourceStats:
     flags: tuple[str, ...]
 
 
+def weeks_covered(raws: list[RawBatch]) -> int:
+    """How many weeks of data the health stats cover."""
+    return min(len(raws), WINDOW)
+
+
 def source_health(sources: SourcesConfig, raws: list[RawBatch], digests: list[Digest],
-                  window: int = 8) -> list[SourceStats]:
+                  window: int = WINDOW) -> list[SourceStats]:
     """One entry per source in sources.yaml order, over the `window` most recent raw weeks."""
     recent = sorted(raws, key=lambda r: r.week, reverse=True)[:window]
     weeks = {r.week for r in recent}
@@ -44,11 +50,14 @@ def source_health(sources: SourcesConfig, raws: list[RawBatch], digests: list[Di
         failed = sum(any(f.source == source.name for f in r.failures) for r in recent)
         recent_failed = sum(any(f.source == source.name for f in r.failures) for r in last_failing)
         picked = picks.count(source.name)
+        # Quiet means nothing new at all, so count what the feed had before the collect limits dropped any.
+        found = sum(r.found.get(source.name, 0) if r.found is not None
+                    else sum(i.source == source.name for i in r.items) for r in recent)
         flags = []
         if len(recent) >= MIN_WEEKS_FOR_FLAGS:
             if recent_failed >= 2:
                 flags.append("Failing")
-            if not items:
+            if not found:
                 flags.append("Quiet")
             if len(items) >= NEVER_PICKED_MIN and picked == 0:
                 flags.append("Never picked")
@@ -92,7 +101,7 @@ def to_markdown(stats: list[SourceStats], weeks: int) -> str:
 def main() -> int:
     raws, digests = load_history(Path("."))
     stats = source_health(load_sources(Path("sources.yaml")), raws, digests)
-    print(to_markdown(stats, min(len(raws), 8)))
+    print(to_markdown(stats, weeks_covered(raws)))
     return 0
 
 

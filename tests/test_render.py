@@ -139,3 +139,13 @@ def test_render_main_skips_stray_and_corrupt_data_files(tmp_path, monkeypatch):
     assert render_main(["--out", "_site"]) == 0
     assert "Week 51, 2026" in (tmp_path / "_site/index.html").read_text(encoding="utf-8")
     assert (tmp_path / "_site/sources.html").exists()
+
+
+def test_sources_page_links_home_when_a_digest_exists(tmp_path):
+    assert 'href="index.html"' in sources_page(tmp_path, [stat("Busy Blog")], weeks=1)
+
+
+def test_sources_page_without_digests_has_no_broken_home_link(tmp_path):
+    render_site([], PATH, 0, tmp_path, health=[stat("Busy Blog")], health_weeks=1)
+    html = (tmp_path / "sources.html").read_text(encoding="utf-8")
+    assert "NOISEGATE" in html and 'href="index.html"' not in html

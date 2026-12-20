@@ -65,6 +65,9 @@ class RawBatch(BaseModel):
     collected_at: AwareDatetime
     items: list[RawItem]
     failures: list[SourceFailure] = []
+    # New items each fetched source had this week, before per-source and total limits.
+    # None in batches saved before this was recorded.
+    found: dict[str, int] | None = None
 
 
 class Item(BaseModel):

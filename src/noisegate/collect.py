@@ -25,6 +25,7 @@ def collect(config: SourcesConfig, now: datetime, fetcher: Callable[[Source], li
     items: list[RawItem] = []
     failures: list[SourceFailure] = []
     seen: set[str] = set()
+    found: dict[str, int] = {}
 
     for source in config.sources:
         try:
@@ -33,6 +34,7 @@ def collect(config: SourcesConfig, now: datetime, fetcher: Callable[[Source], li
             failures.append(SourceFailure(source=source.name, error=str(exc)))
             continue
         recent = sorted((i for i in fetched if now - i.published <= WINDOW), key=lambda i: i.published, reverse=True)
+        found[source.name] = len(recent)
         for item in recent[: source.max_items]:
             key = normalize_url(item.url)
             if domain_matches(item.url, config.paywalled_domains) or key in seen:
@@ -41,7 +43,8 @@ def collect(config: SourcesConfig, now: datetime, fetcher: Callable[[Source], li
             items.append(item)
 
     items.sort(key=lambda i: i.published, reverse=True)
-    return RawBatch(week=iso_week(now), collected_at=now, items=items[:TOTAL_CAP], failures=failures)
+    return RawBatch(week=iso_week(now), collected_at=now, items=items[:TOTAL_CAP], failures=failures,
+                    found=found)
 
 
 def main(argv: list[str] | None = None) -> int:

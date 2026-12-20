@@ -1,7 +1,7 @@
 from datetime import UTC, date, datetime
 from pathlib import Path
 
-from noisegate.health import load_history, source_health, to_markdown
+from noisegate.health import WINDOW, load_history, source_health, to_markdown, weeks_covered
 from noisegate.models import (Categories, Digest, Item, NextStep, RawBatch, RawItem, Source, SourceFailure,
                               SourcesConfig)
 
@@ -17,9 +17,10 @@ def raw_item(source: str, n: int, day: int = 15) -> RawItem:
                    tier="official", category_hint="frontier", published=datetime(2026, 12, day, tzinfo=UTC))
 
 
-def batch(week: str, items: list[RawItem] = (), failed: tuple[str, ...] = ()) -> RawBatch:
+def batch(week: str, items: list[RawItem] = (), failed: tuple[str, ...] = (),
+          found: dict[str, int] | None = None) -> RawBatch:
     return RawBatch(week=week, collected_at=datetime(2026, 12, 20, tzinfo=UTC), items=list(items),
-                    failures=[SourceFailure(source=s, error="boom") for s in failed])
+                    failures=[SourceFailure(source=s, error="boom") for s in failed], found=found)
 
 
 def picked(source: str, n: int) -> Item:
@@ -74,6 +75,22 @@ def test_failing_flag():
 def test_quiet_flag():
     raws = [batch(w, [raw_item("Alpha", i)]) for i, w in enumerate(WEEKS[-4:])]
     assert stats_for("Beta", source_health(CONFIG, raws, [])).flags == ("Quiet",)
+
+
+def test_not_quiet_when_new_items_were_dropped_by_limits():
+    raws = [batch(w, [raw_item("Alpha", i)], found={"Alpha": 1, "Beta": 3}) for i, w in enumerate(WEEKS[-4:])]
+    assert stats_for("Beta", source_health(CONFIG, raws, [])).flags == ()
+
+
+def test_quiet_when_nothing_new_was_found():
+    raws = [batch(w, [raw_item("Alpha", i)], found={"Alpha": 1, "Beta": 0}) for i, w in enumerate(WEEKS[-4:])]
+    assert stats_for("Beta", source_health(CONFIG, raws, [])).flags == ("Quiet",)
+
+
+def test_weeks_covered_is_capped_at_window():
+    assert WINDOW == 8
+    assert weeks_covered([batch(w) for w in WEEKS[:3]]) == 3
+    assert weeks_covered([batch(w) for w in WEEKS]) == 8
 
 
 def test_never_picked_flag():

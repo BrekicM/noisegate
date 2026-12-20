@@ -8,7 +8,7 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html">NOISEGATE</a>
+  {% if has_home %}<a class="brand" href="index.html">NOISEGATE</a>{% else %}<span class="brand">NOISEGATE</span>{% endif %}
   <span class="week">Sources</span>
 </header>
 

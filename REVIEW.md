@@ -55,7 +55,8 @@ the pull request that GitHub opens for it.
    - **Evidence**: the health numbers, or what you checked about a new source (free, credible, recent posts).
    - **Host to add**: the feed's host if it isn't already used by another source, for example
      `Add example.com to the Noisegate environment before merging`. Otherwise `none`.
-9. Check what will be pushed: `git diff --name-only origin/main` must list only `sources.yaml`. If anything else
+9. Check what will be pushed: `git diff --name-only origin/main...HEAD` must list only `sources.yaml` (the same
+   comparison GitHub's check uses). If anything else
    is listed, stop without pushing and report it.
 10. Push the branch: `git push -u origin claude/source-review-<YYYY-MM>`. GitHub checks it and opens the pull
     request. New feeds are checked there, because this environment blocks hosts that aren't allowed yet.
