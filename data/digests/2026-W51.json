@@ -1,11 +1,11 @@
 {
   "week": "2026-W51",
-  "generated_at": "2026-12-20T20:50:44Z",
+  "generated_at": "2026-12-20T20:54:00Z",
   "status": "ok",
   "next_step": {
     "stage": 1,
     "stage_name": "Python & Git foundations",
-    "text": "Start CS50P: watch Lecture 0, solve Problem Set 0, and push your solutions to a new GitHub repo.",
+    "text": "Work through CS50P Lecture 0 and Problem Set 0, then push your solutions to a new GitHub repo.",
     "url": "https://cs50.harvard.edu/python/",
     "item_id": null
   },
@@ -20,8 +20,8 @@
         "published": "2026-12-17",
         "type": "article",
         "level": "beginner",
-        "summary": "A year-end overview of how open-weight models caught up and what that means in practice.",
-        "why_it_matters": "Knowing the open versus closed model landscape is core context for choosing models in FDE work.",
+        "summary": "Ars Technica explains how open-weight models advanced this year and what to know about them.",
+        "why_it_matters": "Knowing the open-model landscape helps you choose between hosted and self-hosted options when building for clients.",
         "top_pick": true
       },
       {
@@ -33,8 +33,8 @@
         "published": "2026-12-18",
         "type": "article",
         "level": "beginner",
-        "summary": "Google released Gemini Helium, a lightweight model replacing the month-old Gemini 4 Hydrogen, and is dropping version numbers.",
-        "why_it_matters": "Model naming and tiering changes affect which model you pick for cost and latency in client projects.",
+        "summary": "Google released Gemini Helium as a lightweight model option and dropped its version-number naming.",
+        "why_it_matters": "Lightweight models matter for cost and latency trade-offs in real apps.",
         "top_pick": false
       },
       {
@@ -46,8 +46,8 @@
         "published": "2026-12-18",
         "type": "release",
         "level": "intermediate",
-        "summary": "OpenAI introduced GPT-Live-1.2, a realtime model with full-duplex video.",
-        "why_it_matters": "Realtime multimodal models open up a new class of voice and video apps you may be asked to build.",
+        "summary": "OpenAI introduced GPT-Live-1.2 with full-duplex video for live conversations.",
+        "why_it_matters": "Real-time voice and video agents are a growing kind of app an AI engineer may be asked to build.",
         "top_pick": false
       },
       {
@@ -57,10 +57,10 @@
         "source": "Google DeepMind Blog",
         "source_tier": "official",
         "published": "2026-12-16",
-        "type": "release",
+        "type": "article",
         "level": "intermediate",
-        "summary": "Google DeepMind launched Gemini Live 1 and Gemini Live Duplex 1 for more natural conversations.",
-        "why_it_matters": "It shows the competing realtime APIs you will compare when building conversational apps.",
+        "summary": "Google DeepMind announced Gemini Live 1 and Gemini Live Duplex 1 for more natural conversations.",
+        "why_it_matters": "It shows where conversational interfaces are heading, useful context for customer-facing builds.",
         "top_pick": false
       },
       {
@@ -72,8 +72,8 @@
         "published": "2026-12-16",
         "type": "release",
         "level": "intermediate",
-        "summary": "Hugging Face released tokenizers v1.0.0, described as faster and more correct.",
-        "why_it_matters": "Tokens are a stage 2 concept, and this is a concrete look at the tooling behind them.",
+        "summary": "Hugging Face released tokenizers v1.0.0, a faster library for turning text into tokens.",
+        "why_it_matters": "Tokens are a core concept in your stage 2 goals, and this is the library behind many models.",
         "top_pick": false
       }
     ],
@@ -87,8 +87,8 @@
         "published": "2026-12-18",
         "type": "tutorial",
         "level": "intermediate",
-        "summary": "Shows how to attribute estimated costs to agents, sessions, traces and spans in Bedrock AgentCore and set cost alarms.",
-        "why_it_matters": "Cost visibility for agents is a common enterprise request for forward deployed engineers.",
+        "summary": "AWS shows how to see per-agent costs in Amazon Bedrock AgentCore.",
+        "why_it_matters": "Cost visibility is a standard enterprise requirement when shipping agents.",
         "top_pick": true
       },
       {
@@ -98,10 +98,10 @@
         "source": "LangChain Blog",
         "source_tier": "official",
         "published": "2026-12-19",
-        "type": "tutorial",
-        "level": "advanced",
-        "summary": "Six patterns for persistent agents with LangSmith Managed Agents, each with setup code.",
-        "why_it_matters": "Concrete agent patterns with code are a good model for the stage 3 agent builds.",
+        "type": "article",
+        "level": "intermediate",
+        "summary": "LangChain describes patterns for building agents that keep state and run over long periods.",
+        "why_it_matters": "Persistent agents are a common pattern in real deployments, so knowing the patterns helps you design them.",
         "top_pick": false
       },
       {
@@ -111,14 +111,27 @@
         "source": "Latent Space",
         "source_tier": "established",
         "published": "2026-12-17",
-        "type": "article",
+        "type": "video",
         "level": "intermediate",
-        "summary": "Harrison Chase and Julia Schottenstein discuss the state of agent engineering.",
-        "why_it_matters": "It gives an overview of what teams actually ship with agents today.",
+        "summary": "A conversation with LangChain's leaders on the current state of agent engineering.",
+        "why_it_matters": "It gives a practitioner's view of what teams actually build and where they struggle.",
         "top_pick": false
       },
       {
         "id": "building-4",
+        "title": "How to use evals to make GitHub Copilot more effective",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+        "source": "GitHub Blog",
+        "source_tier": "official",
+        "published": "2026-12-16",
+        "type": "article",
+        "level": "intermediate",
+        "summary": "GitHub explains how to use evals to make Copilot more effective.",
+        "why_it_matters": "Evals are the bridge between your QA skills and AI engineering.",
+        "top_pick": false
+      },
+      {
+        "id": "building-5",
         "title": "Go Contributions in the LLM Era",
         "url": "https://go.dev/blog/llm-era",
         "source": "Hacker News LLM (150+ points)",
@@ -126,8 +139,8 @@
         "published": "2026-12-15",
         "type": "article",
         "level": "intermediate",
-        "summary": "The Go team explains how it is handling contributions in the era of LLM-generated code.",
-        "why_it_matters": "Seeing how a major project polices AI-written code helps you reason about review and quality.",
+        "summary": "The Go team explains how it is handling LLM-generated contributions.",
+        "why_it_matters": "It shows how real projects set quality rules for AI-written code, a QA-style concern.",
         "top_pick": false
       }
     ],
@@ -141,8 +154,8 @@
         "published": "2026-12-17",
         "type": "article",
         "level": "intermediate",
-        "summary": "Hamel Husain examines public AI benchmarks and why they can mislead decisions.",
-        "why_it_matters": "Judging evidence critically is the heart of the QA to AI-quality move.",
+        "summary": "Hamel Husain argues that public AI benchmarks can mislead and shows how to judge them.",
+        "why_it_matters": "Judging evaluation quality is a core skill for turning QA experience into AI quality work.",
         "top_pick": true
       },
       {
@@ -152,10 +165,10 @@
         "source": "Latent Space",
         "source_tier": "established",
         "published": "2026-12-15",
-        "type": "article",
+        "type": "video",
         "level": "intermediate",
-        "summary": "How Harbor, from the Terminal-Bench team, became a standard framework for AI agent evals.",
-        "why_it_matters": "Agent evals are a hands-on skill you can pick up to build on your testing background.",
+        "summary": "A conversation about Harbor, which has become a standard for evaluating AI agents.",
+        "why_it_matters": "Agent evals are a direct path from testing into AI engineering.",
         "top_pick": false
       },
       {
@@ -165,10 +178,10 @@
         "source": "LangChain Blog",
         "source_tier": "official",
         "published": "2026-12-18",
-        "type": "release",
+        "type": "article",
         "level": "advanced",
-        "summary": "raven-1 evaluates long agent trajectories at about 90% of a frontier model's accuracy for far lower cost.",
-        "why_it_matters": "Trajectory evaluation is where agent testing is heading.",
+        "summary": "LangChain introduces raven-1, a model for evaluating agent trajectories.",
+        "why_it_matters": "It shows how agent behaviour can be tested automatically.",
         "top_pick": false
       },
       {
@@ -180,8 +193,8 @@
         "published": "2026-12-16",
         "type": "article",
         "level": "beginner",
-        "summary": "TestGuild's 2027 survey on AI adoption, Playwright use, maintenance and evidence behind AI-generated tests.",
-        "why_it_matters": "It shows where your current QA field is moving and which skills are in demand.",
+        "summary": "TestGuild's state of test automation report for 2027.",
+        "why_it_matters": "It shows where the QA job market is heading as AI changes test automation.",
         "top_pick": false
       },
       {
@@ -194,7 +207,7 @@
         "type": "video",
         "level": "intermediate",
         "summary": "A podcast on Playwright MCP versus AI testing agents.",
-        "why_it_matters": "It links the Playwright knowledge you will build in stage 4 to AI-driven testing.",
+        "why_it_matters": "Playwright plus AI agents is a practical bridge from manual QA to automation.",
         "top_pick": false
       }
     ],
@@ -208,9 +221,10 @@
         "published": "2026-12-20",
         "type": "tutorial",
         "level": "intermediate",
-        "summary": "A tutorial on building a RAG chatbot with LangChain.",
-        "why_it_matters": "A hands-on LLM project you can attempt once your Python foundations are solid.",
-        "top_pick": true
+        "summary": "Real Python walks through building a RAG chatbot with LangChain.",
+        "why_it_matters": "A hands-on build once you have Python basics, and a taste of retrieval-based apps.",
+        "top_pick": true,
+        "cost": "Free to read (Real Python may limit some articles)"
       },
       {
         "id": "learning-2",
@@ -221,22 +235,10 @@
         "published": "2026-12-20",
         "type": "tutorial",
         "level": "beginner",
-        "summary": "Explains how HTTPS works, with Python examples.",
-        "why_it_matters": "HTTP and API basics are needed before calling LLM APIs.",
-        "top_pick": false
-      },
-      {
-        "id": "learning-3",
-        "title": "How to Handle Errors and Retries in n8n Workflows",
-        "url": "https://www.freecodecamp.org/news/n8n-error-handling-and-retries/",
-        "source": "freeCodeCamp News",
-        "source_tier": "established",
-        "published": "2026-12-18",
-        "type": "tutorial",
-        "level": "intermediate",
-        "summary": "How to handle errors and retries in n8n workflows.",
-        "why_it_matters": "Retry and error handling is a practical workflow skill for automation-style AI apps.",
-        "top_pick": false
+        "summary": "Real Python explains how to explore HTTPS from Python.",
+        "why_it_matters": "Calling APIs over HTTPS is the base of every LLM integration.",
+        "top_pick": false,
+        "cost": "Free to read (Real Python may limit some articles)"
       }
     ]
   }

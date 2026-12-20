@@ -1,6 +1,6 @@
 {
   "week": "2026-W51",
-  "collected_at": "2026-12-20T20:50:05.112400Z",
+  "collected_at": "2026-12-20T20:53:17.634032Z",
   "items": [
     {
       "title": "Python's deque: Implement Efficient Queues and Stacks",
@@ -145,6 +145,15 @@
       "category_hint": "building",
       "published": "2026-12-18T21:31:00Z",
       "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data , youtube , datasett"
+    },
+    {
+      "title": "v2.1.353",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+      "source": "Claude Code releases",
+      "tier": "official",
+      "category_hint": "building",
+      "published": "2026-12-18T20:34:55Z",
+      "summary": "What's changed - Skills from MCP servers are now generally available - Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn - Added ctrl+x d to deny a blocked site or command and go on to the next prompt - Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off - Added tooltips that show a link's ad"
     },
     {
       "title": "datasette-import-from-url 0.1a1",
@@ -390,6 +399,15 @@
       "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publ"
     },
     {
+      "title": "v1.66.1",
+      "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.1",
+      "source": "Playwright releases",
+      "tier": "official",
+      "category_hint": "quality",
+      "published": "2026-12-18T00:10:29Z",
+      "summary": "Bug Fixes - 44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja) - 44707 feat(firefox): roll to r1587 - 44796 feat(firefox): roll to r1588 - 44837 feat(chromium): roll to 161.0.8219.4 - 44844 feat(firefox): roll to r1589 - 44692 feat(webkit): roll to r2410 - 44798 feat(webkit): roll to r2412 - 44832 feat(webkit): roll to r2413 - 44858 chore: roll Docker images to recent Node.js LTS version - 44635 chore(firefox): remove legacy downloa"
+    },
+    {
       "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
       "url": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "source": "OpenAI News",
@@ -514,6 +532,15 @@
       "category_hint": "frontier",
       "published": "2026-12-17T18:41:32Z",
       "summary": "Depth pruning removes whole transformer blocks and then repairs the model. Existing criteria choose the blocks by the damage a removal does before repair. But they cannot tell which of two equally damaging removals repair will undo, because that depends on whether the remaining layers can still learn. Repairing and testing every candidate is out of reach (removing 9 of 36 layers alone leaves 94 million sets), so practice falls back on heuristics such as dropping a contiguous block of late layers"
+    },
+    {
+      "title": "v2.1.352",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
+      "source": "Claude Code releases",
+      "tier": "official",
+      "category_hint": "building",
+      "published": "2026-12-17T18:35:15Z",
+      "summary": "What's changed - Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request - Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme ) - Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled sta"
     },
     {
       "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
@@ -703,6 +730,15 @@
       "category_hint": "frontier",
       "published": "2026-12-17T00:00:00Z",
       "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them."
+    },
+    {
+      "title": "v2.1.351",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
+      "source": "Claude Code releases",
+      "tier": "official",
+      "category_hint": "building",
+      "published": "2026-12-16T23:15:14Z",
+      "summary": "What's changed - Bug fixes and reliability improvements"
     },
     {
       "title": "The Proof Gap: The State of Test Automation 2027",
@@ -1011,18 +1047,5 @@
       "summary": "The (American) frontier also moves with the release of Kimi K3.1 Pro, Inkling-Small and Amazon Ergo"
     }
   ],
-  "failures": [
-    {
-      "source": "Claude Code releases",
-      "error": "HTTP 403: {\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to "
-    },
-    {
-      "source": "MCP releases",
-      "error": "HTTP 403: {\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to "
-    },
-    {
-      "source": "Playwright releases",
-      "error": "HTTP 403: {\"message\":\"GitHub access to this repository is not enabled for this session. If this session has an add_repo tool (it may be a deferred tool that has to be loaded first), use it to request access to "
-    }
-  ]
+  "failures": []
 }
