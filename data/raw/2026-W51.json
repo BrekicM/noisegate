@@ -1,6 +1,6 @@
 {
   "week": "2026-W51",
-  "collected_at": "2026-12-20T19:26:52.710235Z",
+  "collected_at": "2026-12-20T20:32:01.082698Z",
   "items": [
     {
       "title": "Python's deque: Implement Efficient Queues and Stacks",
@@ -66,15 +66,6 @@
       "summary": "There was a sharp divide between participants who used AI coding assistants in their work, and those who had only interacted with them in text. Anyone who wrote code or massaged data with AI help was completely persuaded that AI was a transformative technology, while participants in the humanities and social sciences were more inclined to dismiss AI as an overhyped engine for turning mass copyright violations into bad student writing. It was hard to argue across this code/text divide without sou"
     },
     {
-      "title": "Patterns for building persistent agents",
-      "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
-      "source": "LangChain Blog",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-19T17:04:47Z",
-      "summary": "Six patterns for building persistent agents with LangSmith Managed Agents, each with the code to set it up."
-    },
-    {
       "title": "Anthropic’s guardrails against open science will rapidly increase AI risk",
       "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
       "source": "Interconnects",
@@ -82,24 +73,6 @@
       "category_hint": "frontier",
       "published": "2026-12-19T14:24:43Z",
       "summary": "Dear Anthropic: Knowledge in your hands isn’t safer than knowledge in ours. Safety is a problem you cannot solve on your own."
-    },
-    {
-      "title": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
-      "url": "https://latent.space/p/ainews-gpt-live-1-2/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-19T06:17:33Z",
-      "summary": "December 18, 2026 — OpenAI, Google and Thinking Machines released three live interaction models in three days."
-    },
-    {
-      "title": "raven-1: a model for evaluating agent trajectories",
-      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
-      "source": "LangChain Blog",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-18T22:06:59Z",
-      "summary": "raven-1 evaluates agent trajectories spanning millions of tokens at 90% of Opus 5.5's accuracy for 450x less, and points to the evidence behind each answer."
     },
     {
       "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
@@ -145,15 +118,6 @@
       "category_hint": "building",
       "published": "2026-12-18T21:31:00Z",
       "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form to kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data , youtube , datasett"
-    },
-    {
-      "title": "v2.1.353",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
-      "source": "Claude Code releases",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-18T20:34:55Z",
-      "summary": "What's changed Skills from MCP servers are now generally available Added earlier_results to claude -p --output-format json : the answers of earlier turns, when background work starts another turn Added ctrl+x d to deny a blocked site or command and go on to the next prompt Added image thumbnails to the fullscreen transcript in Ghostty and kitty, except on third-party providers; click to enlarge, or set CLAUDE_CODE_IMAGE_THUMBNAILS=0 to turn them off Added tooltips that show a link's address on h"
     },
     {
       "title": "datasette-import-from-url 0.1a1",
@@ -219,15 +183,6 @@
       "summary": "Europe buys Greyshark drones to guard subsea Internet cables, map naval mines."
     },
     {
-      "title": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
-      "url": "https://latent.space/p/databricks-unity-ontology/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-18T17:59:00Z",
-      "summary": "Databricks continues to evolve its ‘Data + AI’ platform by open-sourcing Unity Ontology, the context layer for its Genie enterprise agents."
-    },
-    {
       "title": "ijson-pyodide 3.6.0.post1",
       "url": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
       "source": "Simon Willison",
@@ -264,42 +219,6 @@
       "summary": "Gemini Helium outclasses Hydrogen while using fewer tokens."
     },
     {
-      "title": "Agents Are Going Async",
-      "url": "https://www.langchain.com/blog/agents-are-going-async",
-      "source": "LangChain Blog",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-18T16:20:23Z",
-      "summary": "Async subagents let an agent stay responsive while background workers run long tasks. How the orchestrator, notifications and approvals work in Deep Agents."
-    },
-    {
-      "title": "Building Persistent Agents",
-      "url": "https://www.langchain.com/blog/building-persistent-agents",
-      "source": "LangChain Blog",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-18T16:19:37Z",
-      "summary": "Persistent agents work toward goals, stay always on, improve over time, and span teams and tools. Learn how to design, observe, and govern their behavior."
-    },
-    {
-      "title": "LangSmith Tool Gateway: Secure, governed tool use for agents",
-      "url": "https://www.langchain.com/blog/langsmith-tool-gateway",
-      "source": "LangChain Blog",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-18T16:19:21Z",
-      "summary": "LangSmith Tool Gateway, now in Public Beta, handles credentials, identity, and access for every agent tool call, with policies, approvals, and traces."
-    },
-    {
-      "title": "Adding custom CodeQL queries to Code Scanning",
-      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
-      "source": "GitHub Blog AI & ML",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-18T16:00:00Z",
-      "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog ."
-    },
-    {
       "title": "datasette-unsafe-root-for-all 0.1a0",
       "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
       "source": "Simon Willison",
@@ -307,15 +226,6 @@
       "category_hint": "building",
       "published": "2026-12-18T15:33:37Z",
       "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx --with datasette-unsafe-root-for-all datasette Tags: datasette , uv"
-    },
-    {
-      "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
-      "url": "https://latent.space/p/atlassian/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-18T15:00:00Z",
-      "summary": "Watch the annotated episode on YouTube: 📺 When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue..."
     },
     {
       "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -372,15 +282,6 @@
       "summary": ""
     },
     {
-      "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
-      "url": "https://latent.space/p/ainews-claude-conjectures/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-18T03:39:31Z",
-      "summary": "December 17, 2026 — Hundreds of research leads, four preliminary experimental results, and a glimpse of Anthropic’s unreleased Model 7."
-    },
-    {
       "title": "How to Handle Errors and Retries in n8n Workflows",
       "url": "https://www.freecodecamp.org/news/n8n-error-handling-and-retries/",
       "source": "freeCodeCamp News",
@@ -397,15 +298,6 @@
       "category_hint": "building",
       "published": "2026-12-18T00:27:27Z",
       "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publ"
-    },
-    {
-      "title": "v1.66.1",
-      "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.1",
-      "source": "Playwright releases",
-      "tier": "official",
-      "category_hint": "quality",
-      "published": "2026-12-18T00:10:29Z",
-      "summary": "Bug Fixes #44630 [Bug]: WebKit on macOS: navigator.language doesn't match Accept-Language for some locales (ja-JP becomes ja) #44707 feat(firefox): roll to r1587 #44796 feat(firefox): roll to r1588 #44837 feat(chromium): roll to 161.0.8219.4 #44844 feat(firefox): roll to r1589 #44692 feat(webkit): roll to r2410 #44798 feat(webkit): roll to r2412 #44832 feat(webkit): roll to r2413 #44858 chore: roll Docker images to recent Node.js LTS version #44635 chore(firefox): remove legacy downloads and uti"
     },
     {
       "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
@@ -460,15 +352,6 @@
       "category_hint": "frontier",
       "published": "2026-12-18T00:00:00Z",
       "summary": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development."
-    },
-    {
-      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
-      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
-      "source": "GitHub Blog AI & ML",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-17T23:34:10Z",
-      "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day appeared first on The GitHub Blog ."
     },
     {
       "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
@@ -532,15 +415,6 @@
       "category_hint": "frontier",
       "published": "2026-12-17T18:41:32Z",
       "summary": "Depth pruning removes whole transformer blocks and then repairs the model. Existing criteria choose the blocks by the damage a removal does before repair. But they cannot tell which of two equally damaging removals repair will undo, because that depends on whether the remaining layers can still learn. Repairing and testing every candidate is out of reach (removing 9 of 36 layers alone leaves 94 million sets), so practice falls back on heuristics such as dropping a contiguous block of late layers"
-    },
-    {
-      "title": "v2.1.352",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
-      "source": "Claude Code releases",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-17T18:35:15Z",
-      "summary": "What's changed Added /code-review --stack to review a branch and those it is stacked on in one run, with findings grouped by branch. With --comment , each finding goes to its own branch's pull request Added support in settings files for deny and ask rules on one parameter of an MCP tool, such as mcp__github__create_pull_request(repo:acme*) Added pluginRedirects managed setting: organizations can move users from a plugin to a vetted copy in a marketplace they manage, keeping its enabled state and"
     },
     {
       "title": "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
@@ -615,15 +489,6 @@
       "summary": "Large language model (LLM)-based coding agents have made substantial progress in automated software engineering, and recent studies further enable them to accumulate reusable knowledge from completed task trajectories. However, as code repositories continuously evolve, accumulated knowledge may become outdated or even mislead agents on new tasks, making it necessary for knowledge to evolve alongside the repository. Existing knowledge self-evolution methods typically update knowledge based on its"
     },
     {
-      "title": "Top 5 AI Software Development Trends of 2026",
-      "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-17T15:00:00Z",
-      "summary": "Our picks for the defining AI engineering trends of 2026, including dim factories, token-maxxing, rogue agents, and the SaaSpocalypse!"
-    },
-    {
       "title": "Owning the story and outsourcing visuals to AI",
       "url": "https://martinfowler.com/articles/never-send-slides/owning-the-story.html",
       "source": "Martin Fowler",
@@ -640,15 +505,6 @@
       "category_hint": "quality",
       "published": "2026-12-17T14:35:06Z",
       "summary": "Large language models (LLMs) are widely used in education, and they can now draw the diagrams for mathematics problems. However, the bottleneck is verifying, at scale, that each diagram is correct. Prior work such as DiagramIR uses a fixed rubric: it looks for the same properties, regardless of what the diagram shows or what the problem asks for. We instead let an LLM write the checks for each problem, in three steps: it first lists the properties a correct diagram must have, then writes code fo"
-    },
-    {
-      "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
-      "url": "https://latent.space/p/langchain-agents/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-17T14:07:52Z",
-      "summary": "Give an agent a goal. Eliminate every bug in the codebase. It deletes the repo. Zero bugs. How did it do? That’s Harrison Chase’s thought experiment. The version we kept coming back to at LangChain is harder to catch. A writing agent turns in a perfe..."
     },
     {
       "title": "Agentic Data Integration: Towards Understanding Agent-generated Code",
@@ -669,15 +525,6 @@
       "summary": "Experts explain why open models don’t work quite like open source software."
     },
     {
-      "title": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
-      "url": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-17T08:45:17Z",
-      "summary": "December 16, 2026 — Google reports 140 previously unknown vulnerabilities in Chromium. Access is limited to approved partners."
-    },
-    {
       "title": "Lies, Damned Lies, and AI Benchmarks",
       "url": "https://hamel.dev/blog/posts/benchmarks/",
       "source": "Hamel Husain",
@@ -685,15 +532,6 @@
       "category_hint": "quality",
       "published": "2026-12-17T08:00:00Z",
       "summary": "Background Over the past few months, we’ve been investigating public AI benchmarks. Public benchmarks have an outsized influence on AI spending and public perception of who is leading the AI race. For example, you’ve probably seen charts like this whenever a new model is published: Click image to enlarge. The above chart plots the Artificial Analysis Index, a conglomerate of 9 benchmarks with arbitrary weights. 1 We’ve seen endless takes on social media proclaiming one model as the industry “win"
-    },
-    {
-      "title": "🔬 A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics",
-      "url": "https://latent.space/p/dyno/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-17T02:22:56Z",
-      "summary": "What’s the most valuable thing an AI model can do for a biologist? Sam Sinai has a pretty good answer. Save them an experiment. Sam and Adrian Veres were roommates long before they were cofounders. At Dyno Therapeutics, they’ve spent years on a decept..."
     },
     {
       "title": "PerfectTed is making AI everyone’s advantage",
@@ -730,15 +568,6 @@
       "category_hint": "frontier",
       "published": "2026-12-17T00:00:00Z",
       "summary": "Our scientists have been working with Claude to search public scientific data for noteworthy patterns. This has produced tens of thousands of candidate discoveries in biology. Today, we’re sharing the most promising ideas in an open catalog and providing up to $100 million in grants so that scientists can pursue them."
-    },
-    {
-      "title": "v2.1.351",
-      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.351",
-      "source": "Claude Code releases",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-16T23:15:14Z",
-      "summary": "What's changed Bug fixes and reliability improvements"
     },
     {
       "title": "The Proof Gap: The State of Test Automation 2027",
@@ -795,15 +624,6 @@
       "summary": "FTC gets Google to cave to parents’ demands on AI search in schools."
     },
     {
-      "title": "How to use evals to make GitHub Copilot more effective",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-      "source": "GitHub Blog AI & ML",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-16T17:31:44Z",
-      "summary": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog ."
-    },
-    {
       "title": "What Happens When RSA Encryption Actually Breaks",
       "url": "https://www.freecodecamp.org/news/what-happens-when-rsa-encryption-actually-breaks/",
       "source": "freeCodeCamp News",
@@ -849,15 +669,6 @@
       "summary": "Kansas man fighting Airbnb faces sanctions over his AI use."
     },
     {
-      "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
-      "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-16T05:10:37Z",
-      "summary": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out?"
-    },
-    {
       "title": "How Deutsche Telekom turns conversation into connection",
       "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "source": "OpenAI News",
@@ -883,15 +694,6 @@
       "category_hint": "frontier",
       "published": "2026-12-16T00:00:00Z",
       "summary": "We’re working with Arm and HHMI Janelia to expand the range of physical devices AI agents can operate through the Model Hardware Standard."
-    },
-    {
-      "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-      "url": "https://latent.space/p/harbor/",
-      "source": "Latent Space",
-      "tier": "established",
-      "category_hint": "building",
-      "published": "2026-12-15T21:51:03Z",
-      "summary": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin, a Har..."
     },
     {
       "title": "Google Research 2026: Asking bold questions, accelerating breakthroughs",
@@ -928,15 +730,6 @@
       "category_hint": "frontier",
       "published": "2026-12-15T17:53:30Z",
       "summary": ""
-    },
-    {
-      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-      "source": "GitHub Blog AI & ML",
-      "tier": "official",
-      "category_hint": "building",
-      "published": "2026-12-15T16:00:00Z",
-      "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog ."
     },
     {
       "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
@@ -1047,5 +840,34 @@
       "summary": "The (American) frontier also moves with the release of Kimi K3.1 Pro, Inkling-Small and Amazon Ergo"
     }
   ],
-  "failures": []
+  "failures": [
+    {
+      "source": "Latent Space",
+      "error": "ProxyError: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+    },
+    {
+      "source": "Claude Code releases",
+      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://github.com/anthropics/claude-code/releases.atom'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+    },
+    {
+      "source": "GitHub Blog AI & ML",
+      "error": "ProxyError: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+    },
+    {
+      "source": "LangChain Blog",
+      "error": "ProxyError: 403 Forbidden (agent proxy: no rule or network setting allows this host)"
+    },
+    {
+      "source": "MCP releases",
+      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+    },
+    {
+      "source": "Google Testing Blog",
+      "error": "ConnectError: [Errno -2] Name or service not known"
+    },
+    {
+      "source": "Playwright releases",
+      "error": "HTTPStatusError: Client error '403 Forbidden' for url 'https://github.com/microsoft/playwright/releases.atom'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/403"
+    }
+  ]
 }
