@@ -23,7 +23,6 @@ sources:
   - {name: AWS Machine Learning Blog, url: "https://aws.amazon.com/blogs/machine-learning/feed/", category: building, tier: official, max_items: 5}
   - {name: Martin Fowler, url: "https://martinfowler.com/feed.atom", category: building, tier: established}
   - {name: Eugene Yan, url: "https://eugeneyan.com/rss/", category: building, tier: established}
-  - {name: Chip Huyen, url: "https://huyenchip.com/feed.xml", category: building, tier: established}
   - {name: LangChain Blog, url: "https://www.langchain.com/blog/rss.xml", category: building, tier: official, max_items: 5}
   - {name: Anthropic Engineering, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", category: building, tier: official}
   - {name: Hacker News LLM (150+ points), url: "https://hnrss.org/newest?q=LLM&points=150", category: building, tier: community}
@@ -54,7 +53,6 @@ sources:
   - {name: IndyDevDan (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg", category: building, tier: community, max_items: 2}
   - {name: Playwright (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC46Zj8pDH5tDosqm1gd7WTg", category: quality, tier: official, max_items: 2}
   - {name: Automation Step by Step (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCTt7pyY-o0eltq14glaG5dg", category: quality, tier: community, max_items: 2}
-  - {name: Andrej Karpathy (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXUPKJO5MZQN11PqgIvyuvQ", category: learning, tier: established, max_items: 2}
   - {name: DeepLearning.AI (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCcIXc5mJsHVYTZR1maL5l9w", category: learning, tier: official, max_items: 2}
   - {name: 3Blue1Brown (YouTube), url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCYO_jab_esuFRV4b17AJtAw", category: learning, tier: established, max_items: 2}
 
