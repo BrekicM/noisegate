@@ -42,3 +42,4 @@ python -m noisegate.render --out _site              # then open _site/index.html
 
 The email recipient and SMTP credentials live only in GitHub Actions secrets. Commits use a GitHub noreply
 address, and a test fails if any personal email address appears in a tracked file.
+
