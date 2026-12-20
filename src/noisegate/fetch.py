@@ -1,6 +1,7 @@
-"""Fetch one RSS/Atom feed into RawItems."""
+"""Fetch one source (RSS/Atom feed or GitHub releases) into RawItems."""
 
 import calendar
+import os
 import re
 from datetime import UTC, datetime
 from html import unescape
@@ -11,6 +12,7 @@ import httpx
 from noisegate.models import RawItem, Source
 
 TAG = re.compile(r"<[^>]+>")
+MARKDOWN = re.compile(r"[#*`>]+")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 
 
@@ -58,3 +60,37 @@ def fetch_feed(source: Source, client: httpx.Client) -> list[RawItem]:
             summary=_plain(entry.get("summary", "")),
         ))
     return items
+
+
+def fetch_github_releases(source: Source, client: httpx.Client) -> list[RawItem]:
+    """Stable releases from a GitHub API releases URL (the releases.atom feed is refused from cloud sessions)."""
+    headers = {"Accept": "application/vnd.github+json"}
+    if token := os.environ.get("GITHUB_TOKEN"):  # optional: raises the anonymous rate limit; never logged
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        response = client.get(source.url, headers=headers, timeout=20, follow_redirects=True)
+        response.raise_for_status()
+        releases = response.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        raise FetchError(f"{type(exc).__name__}: {exc}") from exc
+
+    items = []
+    for release in releases:
+        if release.get("draft") or release.get("prerelease") or not release.get("published_at"):
+            continue
+        items.append(RawItem(
+            title=release.get("name") or release["tag_name"],
+            url=release["html_url"],
+            source=source.name,
+            tier=source.tier,
+            category_hint=source.category,
+            published=datetime.fromisoformat(release["published_at"].replace("Z", "+00:00")),
+            summary=_plain(MARKDOWN.sub(" ", release.get("body") or "")),
+        ))
+    return items
+
+
+def fetch_source(source: Source, client: httpx.Client) -> list[RawItem]:
+    if source.kind == "github_releases":
+        return fetch_github_releases(source, client)
+    return fetch_feed(source, client)

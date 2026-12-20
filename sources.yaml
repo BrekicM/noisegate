@@ -1,4 +1,5 @@
-# Approved sources. Every source must be free to read and expose RSS/Atom.
+# Approved sources. Every source must be free to read and expose RSS/Atom
+# (or, with kind: github_releases, be a GitHub API releases URL).
 # tier: official (vendor/project) | established (recognised publication/expert) | community
 sources:
   # --- Frontier models & AI advances ---
@@ -17,7 +18,7 @@ sources:
   # --- Building with AI ---
   - {name: Simon Willison, url: "https://simonwillison.net/atom/everything/", category: building, tier: established}
   - {name: Latent Space, url: "https://latent.space/feed", category: building, tier: established}
-  - {name: Claude Code releases, url: "https://github.com/anthropics/claude-code/releases.atom", category: building, tier: official, max_items: 3}
+  - {name: Claude Code releases, url: "https://api.github.com/repos/anthropics/claude-code/releases?per_page=10", kind: github_releases, category: building, tier: official, max_items: 3}
   - {name: GitHub Blog, url: "https://blog.github.com/feed/", category: building, tier: official, max_items: 5}
   - {name: AWS Machine Learning Blog, url: "https://aws.amazon.com/blogs/machine-learning/feed/", category: building, tier: official, max_items: 5}
   - {name: Martin Fowler, url: "https://martinfowler.com/feed.atom", category: building, tier: established}
@@ -26,10 +27,10 @@ sources:
   - {name: LangChain Blog, url: "https://www.langchain.com/blog/rss.xml", category: building, tier: official, max_items: 5}
   - {name: Anthropic Engineering, url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml", category: building, tier: official}
   - {name: Hacker News LLM (150+ points), url: "https://hnrss.org/newest?q=LLM&points=150", category: building, tier: community}
-  - {name: MCP releases, url: "https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom", category: building, tier: official, max_items: 3}
+  - {name: MCP releases, url: "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=10", kind: github_releases, category: building, tier: official, max_items: 3}
   # --- AI in quality engineering ---
   - {name: Google Testing Blog, url: "https://feeds.feedburner.com/blogspot/RLXA", category: quality, tier: official}
-  - {name: Playwright releases, url: "https://github.com/microsoft/playwright/releases.atom", category: quality, tier: official, max_items: 3}
+  - {name: Playwright releases, url: "https://api.github.com/repos/microsoft/playwright/releases?per_page=10", kind: github_releases, category: quality, tier: official, max_items: 3}
   - {name: Hamel Husain, url: "https://hamel.dev/index.xml", category: quality, tier: established}
   - {name: Promptfoo Blog, url: "https://www.promptfoo.dev/blog/rss.xml", category: quality, tier: official}
   - {name: arXiv cs.SE (LLMs), url: "https://export.arxiv.org/api/query?search_query=cat:cs.SE+AND+abs:LLM&sortBy=submittedDate&sortOrder=descending&max_results=25", category: quality, tier: established, max_items: 5}

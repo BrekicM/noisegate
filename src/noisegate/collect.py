@@ -12,7 +12,7 @@ from pathlib import Path
 import httpx
 
 from noisegate.config import load_sources
-from noisegate.fetch import fetch_feed
+from noisegate.fetch import fetch_source
 from noisegate.models import RawBatch, RawItem, Source, SourceFailure, SourcesConfig
 from noisegate.urls import domain_matches, iso_week, normalize_url
 
@@ -56,11 +56,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             for source in config.sources:
                 try:
-                    print(f"OK    {len(fetch_feed(source, client)):3d}  {source.name}")
+                    print(f"OK    {len(fetch_source(source, client)):3d}  {source.name}")
                 except Exception as exc:
                     print(f"FAIL       {source.name}: {exc}")
             return 0
-        batch = collect(config, datetime.now(UTC), lambda s: fetch_feed(s, client))
+        batch = collect(config, datetime.now(UTC), lambda s: fetch_source(s, client))
 
     args.out.mkdir(parents=True, exist_ok=True)
     out_file = args.out / f"{batch.week}.json"

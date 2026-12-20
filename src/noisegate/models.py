@@ -32,6 +32,7 @@ class Source(BaseModel):
     category: CategoryKey
     tier: Tier
     max_items: int = 10
+    kind: Literal["feed", "github_releases"] = "feed"  # github_releases: url is a GitHub API releases URL
 
     _url = field_validator("url")(_check_http)
 
