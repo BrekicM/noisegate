@@ -1,4 +1,4 @@
-"""Live-check the sources a review branch adds or changes, compared with a base ref.
+"""Live-check the sources a review branch adds or changes, compared with where the branch left a base ref.
 
 Usage: python -m noisegate.review_check <base_ref>     (for example origin/main)
 Prints each one's newest item date. Exit 1 if any fails to fetch, returns nothing,
@@ -64,15 +64,23 @@ def format_line(result: CheckResult) -> str:
     return f"OK    {result.source.name}  (newest {result.newest:%Y-%m-%d})  {result.source.url}"
 
 
+def _git(*args: str) -> str:
+    return subprocess.run(["git", *args], capture_output=True, text=True, check=True, encoding="utf-8").stdout
+
+
+def base_config(base_ref: str) -> SourcesConfig:
+    """sources.yaml as it was where this branch left `base_ref`, so later changes on `base_ref` aren't
+    mistaken for the branch's own."""
+    start = _git("merge-base", base_ref, "HEAD").strip()
+    return SourcesConfig.model_validate(yaml.safe_load(_git("show", f"{start}:sources.yaml")))
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
         print("usage: python -m noisegate.review_check <base_ref>", file=sys.stderr)
         return 2
-    old_text = subprocess.run(["git", "show", f"{argv[0]}:sources.yaml"], capture_output=True, text=True,
-                              check=True, encoding="utf-8").stdout
-    old = SourcesConfig.model_validate(yaml.safe_load(old_text))
-    changed = changed_sources(old, load_sources(Path("sources.yaml")))
+    changed = changed_sources(base_config(argv[0]), load_sources(Path("sources.yaml")))
     if not changed:
         print("no new or changed sources")
         return 0

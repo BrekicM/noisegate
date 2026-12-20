@@ -84,3 +84,35 @@ def test_format_lines():
     assert format_line(ok) == "OK    Ok  (newest 2026-12-18)  https://ok.example"
     assert format_line(stale) == "FAIL  Old: newest item is from 2025-12-01, over a year old  https://old.example"
     assert format_line(broken) == "FAIL  Broken: HTTP 404  https://b.example"
+
+
+def test_base_config_uses_where_the_branch_started(tmp_path, monkeypatch):
+    import subprocess
+
+    import yaml
+
+    from noisegate.review_check import base_config
+
+    def git(*args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args],
+                       cwd=tmp_path, check=True, capture_output=True)
+
+    def write(*sources):
+        data = {"sources": [s.model_dump() for s in sources]}
+        (tmp_path / "sources.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
+
+    alpha, beta, gamma = (src(n, f"https://{n.lower()}.example/feed") for n in ("Alpha", "Beta", "Gamma"))
+    git("init", "-q", "-b", "main")
+    write(alpha)
+    git("add", "sources.yaml"); git("commit", "-q", "-m", "start")
+    git("checkout", "-q", "-b", "review")
+    write(alpha, beta)                                   # the review adds Beta
+    git("commit", "-q", "-am", "review")
+    git("checkout", "-q", "main")
+    write(alpha, gamma)                                  # main adds Gamma after the branch started
+    git("commit", "-q", "-am", "main moves on")
+    git("checkout", "-q", "review")
+
+    monkeypatch.chdir(tmp_path)
+    current = SourcesConfig.model_validate(yaml.safe_load((tmp_path / "sources.yaml").read_text(encoding="utf-8")))
+    assert [s.name for s in changed_sources(base_config("main"), current)] == ["Beta"]
