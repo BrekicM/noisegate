@@ -35,7 +35,7 @@ sources:
   - {name: Promptfoo Blog, url: "https://www.promptfoo.dev/blog/rss.xml", category: quality, tier: official}
   - {name: arXiv cs.SE (LLMs), url: "https://export.arxiv.org/api/query?search_query=cat:cs.SE+AND+abs:LLM&sortBy=submittedDate&sortOrder=descending&max_results=25", category: quality, tier: established, max_items: 5}
   - {name: TestGuild, url: "https://testguild.com/feed/", category: quality, tier: established}
-  - {name: EvilTester, url: "https://www.eviltester.com/index.xml", category: quality, tier: community}
+  - {name: EvilTester, url: "https://www.eviltester.com/index.xml", category: quality, tier: community, max_items: 5}
   - {name: DevelopSense, url: "https://developsense.com/feed", category: quality, tier: established}
   - {name: Angie Jones, url: "https://angiejones.tech/feed/", category: quality, tier: established}
   # --- Learning path & certifications ---
