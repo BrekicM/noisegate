@@ -13,12 +13,17 @@ Sunday evening   Claude Code cloud scheduled task follows RUNBOOK.md:
                  collect feeds -> curate with Claude -> validate -> commit data/
 On every push    GitHub Action "pages" renders the static site to GitHub Pages
 Monday morning   GitHub Action "email" sends the top items by email
+1st of month     A second scheduled task follows REVIEW.md: reads source health, proposes up to
+                 5 sources.yaml changes on a claude/source-review-<month> branch; GitHub Action
+                 "source-review" checks it and opens a pull request to merge or close
 ```
 
 - `sources.yaml`: the approved, free-to-read feeds, plus paywalled domains to drop and the training allowlist.
 - `path.yaml`: the learning roadmap. **To move to the next stage, change `current_stage`** (edit it on GitHub).
 - `prompts/curate.md`: how Claude picks and writes up items.
 - `data/raw/` and `data/digests/`: each week's collected items and the curated digest.
+- The dashboard's **Sources** page shows each source's last 8 weeks: collected, picked, failed, and flags
+  (Failing, Quiet, Never picked). The same table: `python -m noisegate.health`.
 
 There is no Anthropic API key and no paid service: the AI step runs on a Claude subscription through Claude Code.
 

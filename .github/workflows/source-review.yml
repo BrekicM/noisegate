@@ -1,0 +1,52 @@
+name: source-review
+
+# Runs on branches pushed by the monthly source review (REVIEW.md).
+# checks: the branch may change only sources.yaml, and every new or changed source must fetch.
+# open-pr: opens the pull request even when checks fail, so the failure shows on it.
+
+on:
+  push:
+    branches: ["claude/source-review-*"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Only sources.yaml may change
+        run: |
+          git fetch origin main
+          changed="$(git diff --name-only origin/main...HEAD)"
+          echo "Changed files:"; echo "$changed"
+          if [ "$changed" != "sources.yaml" ]; then
+            echo "::error::A source review may change only sources.yaml."
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Live-check new and changed sources
+        run: python -m noisegate.review_check origin/main
+
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Open the pull request if none is open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(gh pr list --head "$GITHUB_REF_NAME" --state open --json number --jq '.[].number')" ]; then
+            echo "A pull request is already open for $GITHUB_REF_NAME."
+            exit 0
+          fi
+          git log -1 --format=%b > pr-body.md
+          gh pr create --base main --head "$GITHUB_REF_NAME" \
+            --title "Source review: ${GITHUB_REF_NAME#claude/source-review-}" --body-file pr-body.md
